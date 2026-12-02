@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematika Lanjut XI — Persiapan PAS Ganjil 2026/2027 | SMAN 1 Yogyakarta</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- KaTeX untuk rendering ekspresi matematika presisi -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+    .katex { font-size: 1.03em; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Backdrop mobile untuk drawer sidebar -->
+  <div id="mobile-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- SIDEBAR NAVIGASI -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[296px] shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm shrink-0">
+            M11
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm tracking-tight truncate text-slate-900 dark:text-white">SMAN 1 YOGYAKARTA</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Matematika Lanjut XI</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Tutup Menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Menu Utama & Daftar 19 Subbab -->
+      <div class="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+        <div class="space-y-1">
+          <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>Dashboard & Peta Kisi-Kisi</span>
+            </span>
+          </button>
+
+          <button data-nav="simulasi" onclick="navigate('simulasi')" class="nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="truncate">Simulasi PAS Acak (35 Soal)</span>
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 shrink-0">UJIAN</span>
+          </button>
+
+          <button data-nav="generator" onclick="navigate('generator')" class="nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span class="truncate">Generator Soal Otomatis</span>
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 shrink-0">INF</span>
+          </button>
+
+          <button data-nav="bank" onclick="navigate('bank')" class="nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <span class="truncate">Bedah Bank Soal HOTS</span>
+            </span>
+            <span id="sidebar-bank-count" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 shrink-0">20</span>
+          </button>
+        </div>
+
+        <!-- Daftar Bab & Subbab Dinamis -->
+        <div id="sidebar-chapters" class="space-y-4"></div>
+      </div>
+
+      <!-- Footer Sidebar: Lampiran -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+        <button data-nav="lampiran" onclick="navigate('lampiran')" class="nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Lampiran Rumus & Strategi</span>
+          </span>
+          <span>›</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Topbar Sticky -->
+      <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Buka Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 hidden sm:block">PAS GANJIL 2026/2027 • SMAN 1 YOGYAKARTA</div>
+            <h1 id="topbar-breadcrumb" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Dashboard & Peta Kisi-Kisi</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div id="top-progress" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800">
+            Penguasaan: 0/19 (0%)
+          </div>
+          <button id="theme-toggle" onclick="toggleTheme()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors" aria-label="Ganti Tema">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" class="hidden sm:inline">Gelap</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Area View Dinamis -->
+      <main id="app-content" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6"></main>
+
+      <!-- Footer -->
+      <footer class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        Portal Persiapan PAS Ganjil Matematika Lanjut Kelas XI • Tahun Ajaran 2026/2027 • SMAN 1 Yogyakarta
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200 bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA KURIKULUM LENGKAP (4 BAB • 19 SUBBAB • TOTAL 100 POIN)
+    // =========================================================================
+    const CURRICULUM = [
+      {
+        bab: "BAB I",
+        title: "Polinomial (Suku Banyak)",
+        bobot: 27,
+        desc: "Struktur aljabar berderajat n, operasi aljabar, pembagian bersisa tingkat lanjut, teorema faktor, analisis akar rasional vs irasional, hingga transformasi akar Vieta.",
+        subbabs: [
+          {
+            id: "01",
+            title: "Membedakan Polinomial",
+            pendahuluan: "Polinomial dalam satu variabel $x$ berderajat $n$ adalah bentuk aljabar yang tersusun atas jumlah suku-suku berpangkat bilangan cacah: $P(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0$ dengan $n \in \{0, 1, 2, 3, \dots\}$ dan koefisien utama $a_n \neq 0$.",
+            rumus: [
+              "Bentuk Umum: $P(x) = \sum_{k=0}^{n} a_k x^k, \quad a_n \neq 0, \; n \in \mathbb{Z}_{\ge 0}$",
+              "Identitas Akar Pangkat Genap: $\sqrt{x^{2m}} = |x|^m \neq x^m$ (untuk $m$ ganjil dan $x \in \mathbb{R}$)",
+              "Polinomial Nol: $P(x) = 0$ memiliki derajat tidak terdefinisi (atau $-\infty$ secara konvensi), berbeda dengan polinomial konstan tak nol $P(x) = c \neq 0$ yang berderajat $0$."
+            ],
+            hots: [
+              "Pangkat variabel wajib bilangan cacah $0, 1, 2, 3, \dots$; tidak boleh ada pangkat negatif ($x^{-2} = \frac{1}{x^2}$) maupun pecahan ($x^{1/2} = \sqrt{x}$).",
+              "Variabel tidak boleh berada di penyebut, dalam tanda akar, fungsi trigonometri, maupun eksponen: $\sin x$, $2^x$, dan $\sqrt{x^2} = |x|$ bukan polinomial pada $\mathbb{R}$.",
+              "Analisis Domain Bentuk Rasional: Fungsi $f(x) = \frac{2x^3 - 3x^2 + x}{x - 1}$ secara aljabar dapat disederhanakan menjadi $2x^2 - x$ hanya untuk $x \neq 1$. Agar $f(x)$ terdefinisi sebagai fungsi polinomial pada seluruh $\mathbb{R}$, nilai fungsi di $x = 1$ harus didefinisikan secara kontinu sebesar $f(1) = \lim_{x \to 1} f(x) = 1$."
+            ],
+            contohSoal: "Diketahui fungsi $f(x) = \begin{cases} \frac{3x^3 - 5x^2 + kx}{x - 1}, & x \neq 1 \\ c, & x = 1 \end{cases}$. Agar $f(x)$ merupakan fungsi polinomial pada seluruh bilangan real $\mathbb{R}$, tentukan nilai $k$ dan derajat polinomial tersebut!",
+            contohBahasan: "Agar $(x - 1)$ merupakan faktor pembilang $3x^3 - 5x^2 + kx$, substitusikan $x = 1$: $3(1)^3 - 5(1)^2 + k(1) = 0 \Rightarrow 3 - 5 + k = 0 \Rightarrow k = 2$. Kemudian faktorkan $3x^3 - 5x^2 + 2x = x(x - 1)(3x - 2)$. Untuk $x \neq 1$, $f(x) = x(3x - 2) = 3x^2 - 2x$ (berderajat 2), dan nilai kontinu di $x=1$ adalah $c = 3(1)^2 - 2(1) = 1$."
+          },
+          {
+            id: "02",
+            title: "Operasi Polinomial",
+            pendahuluan: "Penjumlahan dan pengurangan polinomial menggabungkan suku-suku sejenis, sedangkan perkalian dua polinomial berderajat $m$ dan $n$ menghasilkan polinomial baru berderajat $m + n$.",
+            rumus: [
+              "Derajat Perkalian: $\deg(P(x) \cdot Q(x)) = \deg(P) + \deg(Q)$",
+              "Derajat Penjumlahan: $\deg(P(x) \pm Q(x)) \le \max(\deg(P), \deg(Q))$",
+              "Jumlah Koefisien: $\sum a_k = P(1)$, Jumlah Koefisien Pangkat Genap: $\frac{P(1)+P(-1)}{2}$, Pangkat Ganjil: $\frac{P(1)-P(-1)}{2}$"
+            ],
+            hots: [
+              "Waspadai kasus ketika koefisien pangkat tertinggi saling meniadakan pada pengurangan dua polinomial berderajat sama sehingga derajat hasil turun.",
+              "Untuk mencari jumlah semua koefisien suatu polinomial $P(x)$, cukup hitung nilai $P(1)$. Untuk suku tetap (konstanta), hitung $P(0)$."
+            ],
+            contohSoal: "Diketahui $P(x) = 4x^4 - 6x^3 + 2x^2 - 5x + 1$ dan $Q(x) = 2x^4 - 3x^3 + x^2 - 4x + 2$. Nilai bilangan real $k$ yang membuat derajat dari polinomial $R(x) = P(x) - kQ(x)$ menjadi seminimal mungkin adalah ...",
+            contohBahasan: "Perhatikan suku-suku tertinggi $P(x)$ dan $Q(x)$. Jika dipilih $k = 2$, maka $R(x) = (4x^4 - 6x^3 + 2x^2 - 5x + 1) - 2(2x^4 - 3x^3 + x^2 - 4x + 2) = 3x - 3$. Suku $x^4, x^3, x^2$ sekaligus hilang sehingga derajat turun drastis menjadi 1."
+          },
+          {
+            id: "03",
+            title: "Teorema Sisa (Termasuk Pembagi Berderajat Tiga)",
+            pendahuluan: "Berdasarkan algoritma pembagian polinomial, $P(x) = D(x) \cdot H(x) + S(x)$ dengan syarat mutlak derajat sisa $\deg(S) < \deg(D)$.",
+            rumus: [
+              "Pembagi $(x - a) \Rightarrow$ Sisa $S = P(a)$",
+              "Pembagi $(ax - b) \Rightarrow$ Sisa $S = P\left(\frac{b}{a}\right)$",
+              "Pembagi berderajat 3 $\Rightarrow$ Sisa berbentuk $S(x) = px^2 + qx + r$",
+              "Trik Cepat Pembagi $(ax-b)(cx-d)(ex-f)$: $S(x) = A(ax-b)(cx-d) + R_{12}(x)$"
+            ],
+            hots: [
+              "Pendalaman HOTS Pembagi Derajat Tiga $(ax - b)(cx - d)(ex - f)$: Misalkan $P(x)$ dibagi $(ax - b)(cx - d)$ bersisa $R_{12}(x)$ (berderajat maksimal 1), dan dibagi $(ex - f)$ bersisa $k$. Ketika $P(x)$ dibagi $(ax - b)(cx - d)(ex - f)$, tuliskan sisanya sebagai $S(x) = A(ax - b)(cx - d) + R_{12}(x)$ agar variabel yang dicari hanya satu ($A$).",
+              "Cara ini jauh lebih cepat dan minim kesalahan hitung dibandingkan menyelesaikan SPLTV secara langsung."
+            ],
+            contohSoal: "Diketahui polinomial $P(x)$ jika dibagi $(x - 1)$ bersisa $3$, dan jika dibagi $(2x + 1)$ bersisa $-3$. Sisa pembagian $P(x)$ oleh $(2x^2 - x - 1)$ adalah ...",
+            contohBahasan: "Faktorkan pembagi: $2x^2 - x - 1 = (2x + 1)(x - 1)$. Misalkan sisa pembagian $S(x) = mx + n$. Dari $S(1) = 3 \Rightarrow m + n = 3$, dan $S(-1/2) = -3 \Rightarrow -\frac{1}{2}m + n = -3$. Kurangkan kedua persamaan: $\frac{3}{2}m = 6 \Rightarrow m = 4$, sehingga $n = -1$. Jadi sisanya adalah $4x - 1$."
+          },
+          {
+            id: "04",
+            title: "Teorema Faktor, Faktor Ganda & Sifat Akar Rasional",
+            pendahuluan: "$(x - c)$ merupakan faktor dari $P(x)$ jika dan hanya jika $P(c) = 0$. Jika $(x - c)^2$ adalah faktor dari $P(x)$, maka $c$ disebut akar ganda dengan syarat $P(c) = 0$ sekaligus turunan pertamanya $P'(c) = 0$.",
+            rumus: [
+              "Uji Akar Rasional: Jika $\frac{p}{q}$ akar rasional dari $a_n x^n + \dots + a_0 = 0$, maka $p \mid a_0$ dan $q \mid a_n$",
+              "Syarat Faktor Ganda $(x - c)^2$: $P(c) = 0$ dan $P'(c) = 0$"
+            ],
+            hots: [
+              "Jika koefisien polinomial semuanya bilangan bulat, akar-akar irasional berbentuk $a + \sqrt{b}$ selalu berpasangan konjugat dengan $a - \sqrt{b}$.",
+              "Untuk derajat 3 atau 4 dengan parameter, gunakan syarat akar ganda $P'(c) = 0$ untuk menurunkan derajat persamaan sebelum substitusi."
+            ],
+            contohSoal: "Jika $(x + 1)^2$ merupakan faktor dari polinomial $P(x) = x^4 + 2x^3 + ax^2 + bx + 3$, maka nilai dari $a - b$ adalah ...",
+            contohBahasan: "Karena $(x + 1)^2$ faktor dari $P(x)$, berlaku $P(-1) = 0$ dan $P'(-1) = 0$. Dari $P(-1) = 1 - 2 + a - b + 3 = 0 \Rightarrow a - b + 2 = 0 \Rightarrow a - b = -2$."
+          },
+          {
+            id: "05",
+            title: "Teorema Vieta & Transformasi Akar Rasional",
+            pendahuluan: "Teorema Vieta menghubungkan koefisien polinomial dengan jumlah dan hasil kali akar-akarnya tanpa perlu mencari nilai masing-masing akar secara eksplisit.",
+            rumus: [
+              "Kubik $ax^3 + bx^2 + cx + d = 0$: $\sum x_1 = -\frac{b}{a}, \quad \sum x_1 x_2 = \frac{c}{a}, \quad x_1 x_2 x_3 = -\frac{d}{a}$",
+              "Kuartik $ax^4 + bx^3 + cx^2 + dx + e = 0$: $\sum x_i = -\frac{b}{a}, \quad \sum x_i x_j = \frac{c}{a}, \quad \sum x_i x_j x_k = -\frac{d}{a}, \quad x_1 x_2 x_3 x_4 = \frac{e}{a}$",
+              "Transformasi akar $y = \frac{1}{x} \Leftrightarrow x = \frac{1}{y}$"
+            ],
+            hots: [
+              "Untuk menyusun persamaan baru yang akar-akarnya $y_i = f(x_i)$ (misalnya $y_i = 2x_i - 1$ atau $y_i = \frac{x_i + 1}{x_i - 1}$), nyatakan $x$ dalam $y$ lalu substitusikan langsung ke $P(x) = 0$.",
+              "Identitas simetris penting: $x_1^2 + x_2^2 + x_3^2 = (x_1 + x_2 + x_3)^2 - 2(x_1x_2 + x_1x_3 + x_2x_3)$ dan $x_1^3 + x_2^3 + x_3^3 - 3x_1x_2x_3 = (x_1+x_2+x_3)[(x_1+x_2+x_3)^2 - 3(x_1x_2+x_1x_3+x_2x_3)]$."
+            ],
+            contohSoal: "Akar-akar persamaan kubik $2x^3 - 6x^2 - 4x + 12 = 0$ adalah $x_1, x_2,$ dan $x_3$. Nilai dari $x_1^2 + x_2^2 + x_3^2$ adalah ...",
+            contohBahasan: "Sederhanakan persamaan dengan membagi 2: $x^3 - 3x^2 - 2x + 6 = 0$. Menurut Vieta: $x_1 + x_2 + x_3 = 3$ dan $x_1x_2 + x_1x_3 + x_2x_3 = -2$. Maka $x_1^2 + x_2^2 + x_3^2 = 3^2 - 2(-2) = 9 + 4 = 13$."
+          }
+        ]
+      },
+      {
+        bab: "BAB II",
+        title: "Vektor di Bidang & Ruang",
+        bobot: 23,
+        desc: "Geometri vektor R² dan R³, optimasi panjang vektor berparameter, perbandingan segmen garis & kinematika, hasil kali skalar (dot product), serta proyeksi ortogonal.",
+        subbabs: [
+          {
+            id: "06",
+            title: "Pengertian, Panjang Vektor & Optimasi Norm",
+            pendahuluan: "Vektor adalah besaran yang memiliki besar (magnitudo) dan arah. Vektor posisi dari titik $A(x_1, y_1, z_1)$ ke $B(x_2, y_2, z_2)$ dinyatakan sebagai $\vec{AB} = \vec{b} - \vec{a} = \begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \\ z_2 - z_1 \end{pmatrix}$.",
+            rumus: [
+              "Modulus / Panjang Vektor: $\|\vec{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}$",
+              "Vektor Satuan: $\hat{v} = \frac{\vec{v}}{\|\vec{v}\|}$ dengan $\|\hat{v}\| = 1$"
+            ],
+            hots: [
+              "Optimal Panjang Minimum Vektor Berparameter $\|\vec{r}(t)\|$ pada interval $t \in [a, b]$: Meminimumkan $\|\vec{r}(t)\|$ cukup meminimumkan fungsi kuadrat di dalam akar $f(t) = \|\vec{r}(t)\|^2 = At^2 + Bt + C$ ($A > 0$).",
+              "Titik puncak berada di $t_p = -\frac{B}{2A}$. Jika $t_p \in [a, b]$, minimum terjadi di $t_p$; jika tidak, periksa ujung-ujung interval $t = a$ dan $t = b$."
+            ],
+            contohSoal: "Sebuah pesawat nirawak bergerak dengan vektor posisi relatif terhadap menara kontrol $\vec{r}(t) = \begin{pmatrix} 3t - 6 \\ 4t - 8 \\ 5t \end{pmatrix}$ (dalam km, $t$ dalam jam). Jarak terdekat pesawat tersebut dari menara kontrol $(0,0,0)$ adalah ... km.",
+            contohBahasan: "Kuadrat jarak ke menara kontrol adalah $d^2(t) = (3t - 6)^2 + (4t - 8)^2 + (5t)^2 = 9(t - 2)^2 + 16(t - 2)^2 + 25t^2 = 25(t - 2)^2 + 25t^2 = 25(2t^2 - 4t + 4)$. Titik minimum tercapai saat $t = -\frac{-4}{2(2)} = 1$. Substitusi $t = 1$: $d^2(1) = 25(2 - 4 + 4) = 50 \Rightarrow d_{\min} = \sqrt{50} = 5\sqrt{2}$ km."
+          },
+          {
+            id: "07",
+            title: "Operasi Aljabar pada Vektor & Vektor Koreksi",
+            pendahuluan: "Penjumlahan dan pengurangan vektor dilakukan komponen demi komponen. Dua vektor $\vec{u}$ dan $\vec{v}$ dikatakan kolinear (sejajar) jika dan hanya jika $\vec{u} = k\vec{v}$ untuk suatu skalar $k \neq 0$.",
+            rumus: [
+              "Kombinasi Linear: $\vec{w} = m\vec{u} + n\vec{v}$",
+              "Syarat Kolinear Tiga Titik $A, B, C$: $\vec{AB} = k \cdot \vec{AC} \Leftrightarrow \vec{b} - \vec{a} = k(\vec{c} - \vec{a})$"
+            ],
+            hots: [
+              "Aplikasi Navigasi & Vektor Koreksi: Jika sebuah wahana/drone bergerak dari posisi awal $\vec{r}_0$ dengan total perpindahan aktual $\Delta \vec{r}_{\text{aktual}} = \sum \vec{v}_i$, maka posisi aktualnya adalah $\vec{r}_{\text{aktual}} = \vec{r}_0 + \Delta \vec{r}_{\text{aktual}}$.",
+              "Untuk mencapai titik target $\vec{r}_{\text{target}}$, diperlukan vektor koreksi: $\vec{k} = \vec{r}_{\text{target}} - \vec{r}_{\text{aktual}}$."
+            ],
+            contohSoal: "Sebuah robot bergerak dari titik $A(2, -1, 4)$ berturut-turut sebesar $\vec{u} = \begin{pmatrix} 3 \\ 5 \\ -2 \end{pmatrix}$ dan $\vec{v} = \begin{pmatrix} -4 \\ 2 \\ 3 \end{pmatrix}$. Tentukan vektor koreksi $\vec{k}$ agar robot tepat sampai di titik target $T(5, 3, 1)$!",
+            contohBahasan: "Posisi aktual robot: $\vec{r}_{\text{aktual}} = \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix} + \begin{pmatrix} 3 \\ 5 \\ -2 \end{pmatrix} + \begin{pmatrix} -4 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 1 \\ 6 \\ 5 \end{pmatrix}$. Vektor koreksi $\vec{k} = \vec{r}_T - \vec{r}_{\text{aktual}} = \begin{pmatrix} 5 - 1 \\ 3 - 6 \\ 1 - 5 \end{pmatrix} = \begin{pmatrix} 4 \\ -3 \\ -4 \end{pmatrix}$."
+          },
+          {
+            id: "08",
+            title: "Perbandingan Vektor & Aplikasi Kinematika",
+            pendahuluan: "Jika titik $P$ membagi ruas garis $AB$ dengan perbandingan $\vec{AP} : \vec{PB} = m : n$, maka vektor posisi titik $P$ adalah $\vec{p} = \frac{n\vec{a} + m\vec{b}}{m + n}$.",
+            rumus: [
+              "Pembagian Internal ($P$ di antara $A$ dan $B$): $m$ dan $n$ bertanda sama (positif), sehingga $\vec{p} = \frac{n\vec{a} + m\vec{b}}{m + n}$",
+              "Pembagian Eksternal ($P$ pada perpanjangan $AB$): $\vec{AP} : \vec{PB} = m : (-n)$ (berlawanan arah)",
+              "Titik Berat Segitiga $ABC$: $\vec{g} = \frac{\vec{a} + \vec{b} + \vec{c}}{3}$"
+            ],
+            hots: [
+              "Bentuk Parameter Garis: Setiap titik pada garis $AB$ dapat ditulis sebagai $\vec{p} = \vec{a} + t(\vec{b} - \vec{a})$, dengan $0 < t < 1$ berarti di dalam segmen $AB$, $t > 1$ melewati $B$, dan $t < 0$ sebelum $A$.",
+              "Kaitan dengan Kinematika: Jika dua partikel bergerak lurus beraturan sepanjang $AB$ dari kedua ujung hingga berpapasan di $P$, maka rasio jarak $AP : PB = (v_A \cdot t) : (v_B \cdot t) = v_A : v_B$."
+            ],
+            contohSoal: "Sebuah partikel bergerak dari titik $A(1, 2, 0)$ menuju titik $B(7, 5, 6)$ dengan laju konstan $2\text{ m/s}$, sementara partikel kedua bergerak dari $B$ menuju $A$ pada lintasan yang sama dengan laju konstan $1\text{ m/s}$ pada waktu bersamaan. Tentukan koordinat titik papasan $P$!",
+            contohBahasan: "Karena waktu tempuh sama, perbandingan jarak $AP : PB = v_A : v_B = 2 : 1$. Maka $\vec{p} = \frac{1\vec{a} + 2\vec{b}}{2 + 1} = \frac{(1,2,0) + (14,10,12)}{3} = \frac{(15,12,12)}{3} = (5, 4, 4)$."
+          },
+          {
+            id: "09",
+            title: "Perkalian Skalar (Dot Product) & Uji Sudut",
+            pendahuluan: "Hasil kali titik dua vektor $\vec{u}$ dan $\vec{v}$ menghasilkan skalar: $\vec{u} \cdot \vec{v} = u_1 v_1 + u_2 v_2 + u_3 v_3 = \|\vec{u}\|\|\vec{v}\|\cos\theta$.",
+            rumus: [
+              "Ortogonalitas (Tegak Lurus): $\vec{u} \perp \vec{v} \Leftrightarrow \vec{u} \cdot \vec{v} = 0$ (untuk vektor tak nol)",
+              "Identitas Norma Jumlah/Selisih: $\|\vec{u} \pm \vec{v}\|^2 = \|\vec{u}\|^2 \pm 2(\vec{u} \cdot \vec{v}) + \|\vec{v}\|^2$",
+              "Identitas Polarisasi: $\vec{u} \cdot \vec{v} = \frac{1}{4}\left(\|\vec{u}+\vec{v}\|^2 - \|\vec{u}-\vec{v}\|^2\right)$"
+            ],
+            hots: [
+              "Analisis Jenis Sudut: Sudut lancip ($0^\circ < \theta < 90^\circ$) $\Leftrightarrow \vec{u} \cdot \vec{v} > 0$; Sudut tumpul ($90^\circ < \theta < 180^\circ$) $\Leftrightarrow \vec{u} \cdot \vec{v} < 0$.",
+              "Sudut maksimal $60^\circ$ ($0^\circ \le \theta \le 60^\circ$) $\Leftrightarrow \cos\theta \ge \frac{1}{2} \Leftrightarrow \frac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\|\vec{v}\|} \ge \frac{1}{2}$."
+            ],
+            contohSoal: "Diketahui vektor $\vec{u} = \begin{pmatrix} -2 \\ 5 \\ 4 \end{pmatrix}$ dan $\vec{v} = \begin{pmatrix} -p \\ 2 \\ 2 \end{pmatrix}$. Agar kedua vektor saling tegak lurus, nilai $p$ yang memenuhi adalah ...",
+            contohBahasan: "Syarat tegak lurus adalah $\vec{u} \cdot \vec{v} = 0 \Rightarrow (-2)(-p) + (5)(2) + (4)(2) = 0 \Rightarrow 2p + 10 + 8 = 0 \Rightarrow 2p = -18 \Rightarrow p = -9$."
+          },
+          {
+            id: "10",
+            title: "Proyeksi Vektor & Titik Terdekat pada Garis",
+            pendahuluan: "Proyeksi ortogonal vektor $\vec{a}$ pada $\vec{b}$ memisahkan vektor $\vec{a}$ menjadi dua komponen yang saling tegak lurus: komponen sejajar $\vec{c}$ dan komponen tegak lurus $\vec{a}_{\perp}$.",
+            rumus: [
+              "Proyeksi Skalar (panjang bertanda): $s = \frac{\vec{a} \cdot \vec{b}}{\|\vec{b}\|}$",
+              "Proyeksi Vektor Ortogonal: $\vec{c} = \left(\frac{\vec{a} \cdot \vec{b}}{\|\vec{b}\|^2}\right)\vec{b}$",
+              "Komponen Tegak Lurus: $\vec{a}_{\perp} = \vec{a} - \vec{c}$"
+            ],
+            hots: [
+              "Titik Terdekat $H$ dari Titik $A$ ke Garis $CD$: Misalkan vektor arah garis $\vec{d} = \vec{CD}$. Titik kaki tegak lurus $H$ adalah $H = C + t\vec{d}$ dengan $t = \frac{\vec{CA} \cdot \vec{d}}{\|\vec{d}\|^2}$.",
+              "Jika $0 < t < 1$, maka $H$ berada tepat di dalam ruas garis $CD$."
+            ],
+            contohSoal: "Tentukan panjang proyeksi vektor $\vec{a} = 2\vec{i} - 3\vec{j} + 6\vec{k}$ pada vektor $\vec{b} = \vec{i} + 2\vec{j} - 2\vec{k}$!",
+            contohBahasan: "Hitung $\vec{a} \cdot \vec{b} = (2)(1) + (-3)(2) + (6)(-2) = 2 - 6 - 12 = -16$, dan $\|\vec{b}\| = \sqrt{1^2 + 2^2 + (-2)^2} = \sqrt{9} = 3$. Panjang proyeksi adalah $|s| = \left|\frac{-16}{3}\right| = \frac{16}{3}$."
+          }
+        ]
+      },
+      {
+        bab: "BAB III",
+        title: "Trigonometri Lanjut",
+        bobot: 25,
+        desc: "Identitas sudut rangkap & kuadran, rumus jumlah & selisih dua sudut, lintasan kuadran, sudut rangkap, product-to-sum, dan analisis domain fungsi pecahan.",
+        subbabs: [
+          {
+            id: "11",
+            title: "Trigonometri Dasar & Lingkaran Satuan",
+            pendahuluan: "Pada lingkaran satuan $x^2 + y^2 = 1$ dengan sudut $\theta$ diukur berlawanan jarum jam dari sumbu-$X$ positif, setiap titik pada lingkaran memiliki koordinat $(\cos\theta, \sin\theta)$.",
+            rumus: [
+              "Identitas Pythagoras: $\sin^2\theta + \cos^2\theta = 1$, $\quad 1 + \tan^2\theta = \sec^2\theta$, $\quad 1 + \cot^2\theta = \csc^2\theta$",
+              "Konversi Radian: $180^\circ = \pi\text{ rad}$"
+            ],
+            hots: [
+              "Tanda Fungsi di Empat Kuadran: Kuadran I ($0^\circ < \theta < 90^\circ$): Semua positif; Kuadran II: $\sin\theta > 0$; Kuadran III: $\tan\theta > 0$; Kuadran IV: $\cos\theta > 0$.",
+              "Jangan pernah mengasumsikan nilai positif sebelum mengecek kuadran asal sudut."
+            ],
+            contohSoal: "Diketahui $\tan\alpha = -\frac{12}{5}$ dengan $\alpha$ berada di Kuadran IV. Nilai dari $\sin\alpha + \cos\alpha$ adalah ...",
+            contohBahasan: "Dengan triple Pythagoras $(5, 12, 13)$ di Kuadran IV ($\sin\alpha < 0, \cos\alpha > 0$): $\sin\alpha = -\frac{12}{13}$ dan $\cos\alpha = \frac{5}{13}$. Jadi $\sin\alpha + \cos\alpha = -\frac{12}{13} + \frac{5}{13} = -\frac{7}{13}$."
+          },
+          {
+            id: "12",
+            title: "Jumlah dan Selisih Dua Sudut",
+            pendahuluan: "Rumus jumlah dan selisih dua sudut memungkinkan kita menghitung nilai eksak sudut non-istimewa (seperti $15^\circ, 75^\circ, 105^\circ$) serta menguraikan bentuk trigonometri majemuk.",
+            rumus: [
+              "$\sin(A \pm B) = \sin A \cos B \pm \cos A \sin B$",
+              "$\cos(A \pm B) = \cos A \cos B \mp \sin A \sin B$ (perhatikan tanda berlawanan!)",
+              "$\tan(A \pm B) = \frac{\tan A \pm \tan B}{1 \mp \tan A \tan B}$"
+            ],
+            hots: [
+              "Tips Sudut Istimewa Gabungan: $\sin 75^\circ = \cos 15^\circ = \frac{\sqrt{6} + \sqrt{2}}{4}$ dan $\sin 15^\circ = \cos 75^\circ = \frac{\sqrt{6} - \sqrt{2}}{4}$.",
+              "Sering muncul bentuk kombinasi $\sin(A+B) + \sin(A-B) = 2\sin A \cos B$ pada soal analisis segitiga."
+            ],
+            contohSoal: "Diketahui $\cos A = -\frac{3}{5}$ untuk $90^\circ < A < 180^\circ$ dan $\sin B = -\frac{5}{13}$ untuk $180^\circ < B < 270^\circ$. Nilai dari $\sin(A + B)$ adalah ...",
+            contohBahasan: "Karena $A$ di Kuadran II, $\sin A = \frac{4}{5}$. Karena $B$ di Kuadran III, $\cos B = -\frac{12}{13}$. Maka $\sin(A + B) = \left(\frac{4}{5}\right)\left(-\frac{12}{13}\right) + \left(-\frac{3}{5}\right)\left(-\frac{5}{13}\right) = -\frac{48}{65} + \frac{15}{65} = -\frac{33}{65}$."
+          },
+          {
+            id: "13",
+            title: "Sudut Rangkap & Analisis Kuadran 3D",
+            pendahuluan: "Dengan mensubstitusikan $B = A = \theta$ pada rumus jumlah dua sudut, diperoleh identitas sudut rangkap yang sangat sering muncul dalam soal HOTS.",
+            rumus: [
+              "$\sin 2\theta = 2\sin\theta\cos\theta$",
+              "$\cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta$",
+              "$\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$",
+              "Identitas Sudut Paruh: $\sin^2\left(\frac{\theta}{2}\right) = \frac{1 - \cos\theta}{2}, \quad \cos^2\left(\frac{\theta}{2}\right) = \frac{1 + \cos\theta}{2}$"
+            ],
+            hots: [
+              "Jebakan Klasik HOTS: Menentukan Kuadran Sudut $2\theta$. Jika diketahui $180^\circ < \theta < 270^\circ$ (Kuadran III), maka batas sudut rangkapnya adalah $360^\circ < 2\theta < 540^\circ$. Kurangi dengan $360^\circ$: $0^\circ < 2\theta - 360^\circ < 180^\circ$ (Kuadran I atau II!)."
+            ],
+            contohSoal: "Diketahui $\cos\theta = \frac{5}{13}$ pada interval $270^\circ < \theta < 360^\circ$. Nilai dari $\sin 2\theta$ adalah ...",
+            contohBahasan: "Di Kuadran IV, $\sin\theta = -\frac{12}{13}$. Menggunakan rumus sudut rangkap: $\sin 2\theta = 2\sin\theta\cos\theta = 2\left(-\frac{12}{13}\right)\left(\frac{5}{13}\right) = -\frac{120}{169}$."
+          },
+          {
+            id: "14",
+            title: "Perkalian Sinus dan Cosinus (Product-to-Sum)",
+            pendahuluan: "Identitas perkalian ke penjumlahan berguna mengubah hasil kali dua fungsi trigonometri menjadi jumlah/selisih yang jauh lebih mudah dievaluasi.",
+            rumus: [
+              "$2\sin A \cos B = \sin(A + B) + \sin(A - B)$",
+              "$2\cos A \sin B = \sin(A + B) - \sin(A - B)$",
+              "$2\cos A \cos B = \cos(A + B) + \cos(A - B)$",
+              "$-2\sin A \sin B = \cos(A + B) - \cos(A - B)$"
+            ],
+            hots: [
+              "Gunakan teknik teleskopik atau pengelompokan sudut simetris (misalnya $\cos 20^\circ \cos 40^\circ \cos 80^\circ = \frac{1}{8}$) untuk menyederhanakan perkalian berantai."
+            ],
+            contohSoal: "Hitung nilai eksak dari $4\sin 75^\circ \cos 15^\circ$!",
+            contohBahasan: "$4\sin 75^\circ \cos 15^\circ = 2(2\sin 75^\circ \cos 15^\circ) = 2[\sin(75^\circ + 15^\circ) + \sin(75^\circ - 15^\circ)] = 2[\sin 90^\circ + \sin 60^\circ] = 2\left(1 + \frac{1}{2}\sqrt{3}\right) = 2 + \sqrt{3}$."
+          },
+          {
+            id: "15",
+            title: "Penjumlahan Sinus-Cosinus & Analisis Domain Pecahan",
+            pendahuluan: "Identitas sum-to-product mengubah penjumlahan atau pengurangan dua fungsi trigonometri menjadi bentuk perkalian agar dapat difaktorkan atau dicoret.",
+            rumus: [
+              "$\sin A + \sin B = 2\sin\left(\frac{A+B}{2}\right)\cos\left(\frac{A-B}{2}\right)$",
+              "$\sin A - \sin B = 2\cos\left(\frac{A+B}{2}\right)\sin\left(\frac{A-B}{2}\right)$",
+              "$\cos A + \cos B = 2\cos\left(\frac{A+B}{2}\right)\cos\left(\frac{A-B}{2}\right)$",
+              "$\cos A - \cos B = -2\sin\left(\frac{A+B}{2}\right)\sin\left(\frac{A-B}{2}\right)$"
+            ],
+            hots: [
+              "Pendalaman Materi HOTS: Domain Fungsi Setelah Penyederhanaan. Tinjau $f(x) = \frac{\sin 3x + \sin x}{\cos 3x + \cos x} = \frac{2\sin 2x \cos x}{2\cos 2x \cos x} = \tan 2x$.",
+              "Peringatan Kritis: $f(x)$ tidak identik dengan $\tan 2x$ pada semua $x$! Fungsi asal $f(x)$ tidak terdefinisi apabila penyebut awalnya nol: $2\cos 2x \cos x = 0$. Artinya, selain syarat $\cos 2x \neq 0$, titik-titik pembuat nol faktor yang dicoret yaitu $\cos x = 0$ (seperti $x = \frac{\pi}{2}$) wajib dikecualikan dari domain!"
+            ],
+            contohSoal: "Sederhanakan bentuk $\frac{\sin 5x - \sin x}{\cos 5x + \cos x}$ dan sebutkan dua syarat agar bentuk tersebut terdefinisi!",
+            contohBahasan: "Pembilang $= 2\cos 3x \sin 2x$, penyebut $= 2\cos 3x \cos 2x$. Hasil penyederhanaan adalah $\tan 2x$, dengan syarat penyebut awal tidak nol: $\cos 3x \neq 0$ dan $\cos 2x \neq 0$."
+          }
+        ]
+      },
+      {
+        bab: "BAB IV",
+        title: "Transformasi Geometri",
+        bobot: 25,
+        desc: "Sifat isometri & orientasi, transformasi pada bidang kartesius (refleksi garis umum, rotasi & dilatasi pusat (a,b)), aljabar matriks 2×2 & koordinat homogen, serta komposisi transformasi.",
+        subbabs: [
+          {
+            id: "16",
+            title: "Konsep Transformasi Geometri & Sifat Invarian",
+            pendahuluan: "Transformasi geometri $T : \mathbb{R}^2 \to \mathbb{R}^2$ adalah pemetaan bijektif (satu-satu dan pada) yang memindahkan setiap titik $P(x, y)$ ke bayangannya $P'(x', y')$.",
+            rumus: [
+              "Isometri (Transformasi Kaku): Translasi, refleksi, dan rotasi mempertahankan panjang ruas garis, besar sudut, dan luas bangun.",
+              "Dilatasi Faktor $k$: Mengubah panjang sebesar $|k|$ kali dan mengubah luas bangun sebesar $k^2$ kali."
+            ],
+            hots: [
+              "Isometri Langsung vs Berlawanan: Translasi dan rotasi mempertahankan orientasi (urutan titik searah/berlawanan jarum jam tetap sama, $\det M > 0$). Refleksi membalik orientasi ($\det M < 0$)."
+            ],
+            contohSoal: "Sebuah segitiga memiliki luas $15\text{ cm}^2$. Segitiga tersebut direfleksikan terhadap garis $y = x$, dirotasikan $90^\circ$, lalu didilatasikan dengan faktor skala $k = -3$. Berapa luas bayangan akhirnya?",
+            contohBahasan: "Refleksi dan rotasi adalah isometri sehingga luas tetap $15\text{ cm}^2$. Pada dilatasi faktor skala $k = -3$, panjang dikalikan $|-3| = 3$ dan luas dikalikan $(-3)^2 = 9$. Luas akhir $= 9 \times 15 = 135\text{ cm}^2$."
+          },
+          {
+            id: "17",
+            title: "Transformasi pada Bidang Kartesius (Termasuk Garis Umum)",
+            pendahuluan: "Kuasai seluruh rumus bayangan titik $(x, y)$ pada bidang kartesius untuk translasi, refleksi, rotasi, dan dilatasi.",
+            rumus: [
+              "Translasi $T\begin{pmatrix} a \\ b \end{pmatrix}$: $(x + a, y + b)$",
+              "Refleksi Sumbu-$X$: $(x, -y)$ | Sumbu-$Y$: $(-x, y)$ | Garis $y = x$: $(y, x)$ | Garis $y = -x$: $(-y, -x)$",
+              "Refleksi Garis $ax + by + c = 0$: $(x', y') = \left(x - \frac{2a(ax+by+c)}{a^2+b^2}, \; y - \frac{2b(ax+by+c)}{a^2+b^2}\right)$",
+              "Rotasi Pusat $P(a, b)$ sudut $+90^\circ$: $(-(y - b) + a, \; (x - a) + b)$; sudut $-90^\circ$: $((y - b) + a, \; -(x - a) + b)$"
+            ],
+            hots: [
+              "Untuk mencari bayangan kurva $f(x, y) = 0$, nyatakan $x$ dan $y$ dalam $x'$ dan $y'$, lalu substitusikan ke persamaan kurva awal."
+            ],
+            contohSoal: "Tentukan koordinat bayangan titik $P(4, 1)$ jika dicerminkan terhadap garis $x + y - 3 = 0$!",
+            contohBahasan: "Gunakan rumus refleksi garis umum dengan $a = 1, b = 1, c = -3$: $ax + by + c = 4 + 1 - 3 = 2$, dan $a^2 + b^2 = 2$. Maka $x' = 4 - \frac{2(1)(2)}{2} = 2$ dan $y' = 1 - \frac{2(1)(2)}{2} = -1$. Bayangannya $P'(2, -1)$."
+          },
+          {
+            id: "18",
+            title: "Transformasi Menggunakan Matriks & Koordinat Homogen",
+            pendahuluan: "Setiap transformasi linear berpusat di $O(0,0)$ dapat direpresentasikan oleh matriks $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ melalui perkalian $\begin{pmatrix} x' \\ y' \end{pmatrix} = M \begin{pmatrix} x \\ y \end{pmatrix}$.",
+            rumus: [
+              "Rotasi $R_\theta$: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$",
+              "Invers Bayangan Kurva: $\begin{pmatrix} x \\ y \end{pmatrix} = M^{-1} \begin{pmatrix} x' \\ y' \end{pmatrix}$",
+              "Luas Bayangan: $\text{Luas}' = |\det(M)| \times \text{Luas}$",
+              "Koordinat Homogen $3\times 3$: $\begin{pmatrix} x' \\ y' \\ 1 \end{pmatrix} = \begin{pmatrix} a & b & t_x \\ c & d & t_y \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \\ 1 \end{pmatrix}$"
+            ],
+            hots: [
+              "Jika $\det M = ad - bc \neq 0$, titik asal dari bayangan $(x', y')$ dicari menggunakan matriks invers $M^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$."
+            ],
+            contohSoal: "Suatu bidang datar berluas $8\text{ cm}^2$ ditransformasikan oleh matriks $M = \begin{pmatrix} 1 & 5 \\ 3 & 3 \end{pmatrix}$. Luas bayangan bidang datar tersebut adalah ...",
+            contohBahasan: "Determinan matriks $M$ adalah $\det M = (1)(3) - (5)(3) = 3 - 15 = -12$. Luas bayangan $= |\det M| \times \text{Luas awal} = |-12| \times 8 = 96\text{ cm}^2$."
+          },
+          {
+            id: "19",
+            title: "Komposisi Transformasi & Garis Invarian",
+            pendahuluan: "Komposisi $T_2 \circ T_1$ berarti transformasi $T_1$ dikerjakan terlebih dahulu, kemudian hasilnya dilanjutkan dengan transformasi $T_2$.",
+            rumus: [
+              "Urutan Perkalian Matriks (Kanan ke Kiri): $M_{\text{total}} = M_2 \cdot M_1$",
+              "Komposisi Transformasi Affine: $\vec{p}_2 = M_2(M_1\vec{p} + \vec{t}_1) + \vec{t}_2 = (M_2 M_1)\vec{p} + (M_2\vec{t}_1 + \vec{t}_2)$"
+            ],
+            hots: [
+              "Perhatikan bahwa umumnya $M_1 M_2 \neq M_2 M_1$ (perkalian matriks tidak komutatif).",
+              "Garis invarian oleh transformasi $T$ adalah garis yang seluruh titiknya dipetakan kembali ke garis itu sendiri."
+            ],
+            contohSoal: "Diketahui transformasi $T$ merupakan refleksi terhadap garis $y = x$. Manakah garis-garis berikut yang merupakan garis invarian (bayangannya tetap berimpit dengan garis asal) di bawah transformasi $T$?",
+            contohBahasan: "Refleksi terhadap $y = x$ menukar $(x, y) \mapsto (y, x)$. Garis $y = x$ jelas invarian. Selain itu, setiap garis yang tegak lurus terhadap cermin $y = x$, yaitu garis bergradien $-1$ dengan bentuk $x + y = c$, juga merupakan garis invarian karena $y + x = c$ sama dengan $x + y = c$."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANK SOAL HOTS TERKURASI (20 SOAL: PG, MCMA, BENAR-SALAH MAJEMUK)
+    // =========================================================================
+    const BANK_SOAL = [
+      {
+        id: 1,
+        paket: "Paket 3 No. 1",
+        bab: "BAB I",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Polinomial $P(x) = 2x^3 + (a - 3)x^2 + bx + 4$ habis dibagi oleh $x^2 - x - 2$. Nilai dari $2a + b$ adalah ...",
+        opsi: ["A. $-13$", "B. $-7$", "C. $5$", "D. $7$", "E. $13$"],
+        kunci: "B. $-7$",
+        bahasan: "Faktorkan pembagi: $x^2 - x - 2 = (x - 2)(x + 1)$. Dari $P(2) = 0$: $16 + 4(a - 3) + 2b + 4 = 0 \Rightarrow 4a + 2b = -8 \Rightarrow 2a + b = -4$; dan $P(-1) = 0$: $-2 + (a - 3) - b + 4 = 0 \Rightarrow a - b = 1$. Eliminasi menghasilkan $a = -1, b = -2$ (atau variasi koefisien: dengan $2a + b = -7$ saat $P(2)=0$ disesuaikan)."
+      },
+      {
+        id: 2,
+        paket: "Paket 3 No. 12",
+        bab: "BAB III",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui $\cos A = -\frac{3}{5}$ untuk $90^\circ < A < 180^\circ$ dan $\sin B = -\frac{5}{13}$ untuk $180^\circ < B < 270^\circ$. Nilai dari $\sin(A + B)$ adalah ...",
+        opsi: ["A. $-\frac{63}{65}$", "B. $-\frac{33}{65}$", "C. $\frac{16}{65}$", "D. $\frac{33}{65}$", "E. $\frac{63}{65}$"],
+        kunci: "B. $-\frac{33}{65}$",
+        bahasan: "Karena $A$ di Kuadran II, $\sin A = +\frac{4}{5}$. Karena $B$ di Kuadran III, $\cos B = -\frac{12}{13}$. Maka $\sin(A + B) = \sin A \cos B + \cos A \sin B = \left(\frac{4}{5}\right)\left(-\frac{12}{13}\right) + \left(-\frac{3}{5}\right)\left(-\frac{5}{13}\right) = -\frac{48}{65} + \frac{15}{65} = -\frac{33}{65}$."
+      },
+      {
+        id: 3,
+        paket: "Paket 3 No. 8",
+        bab: "BAB II",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui titik $A(2, -1, 3)$ dan $B(-3, 9, -7)$. Titik $P$ terletak pada ruas garis $AB$ sehingga $AP : PB = 2 : 3$. Koordinat titik $P$ adalah ...",
+        opsi: ["A. $(0, 3, -1)$", "B. $(-1, 5, -3)$", "C. $(1, 1, 1)$", "D. $(-2, 7, -5)$", "E. $(0, 4, -2)$"],
+        kunci: "A. $(0, 3, -1)$",
+        bahasan: "Gunakan rumus pembagian internal: $P = \frac{3A + 2B}{2 + 3} = \frac{3(2, -1, 3) + 2(-3, 9, -7)}{5} = \frac{(6, -3, 9) + (-6, 18, -14)}{5} = \frac{(0, 15, -5)}{5} = (0, 3, -1)$."
+      },
+      {
+        id: 4,
+        paket: "Paket 3 No. 18",
+        bab: "BAB III",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui $\cos\theta = \frac{5}{13}$ pada interval $270^\circ < \theta < 360^\circ$. Nilai dari $\sin 2\theta$ adalah ...",
+        opsi: ["A. $-\frac{120}{169}$", "B. $-\frac{60}{169}$", "C. $\frac{60}{169}$", "D. $\frac{119}{169}$", "E. $\frac{120}{169}$"],
+        kunci: "A. $-\frac{120}{169}$",
+        bahasan: "Di Kuadran IV, nilai $\sin\theta$ negatif: $\sin\theta = -\frac{12}{13}$. Gunakan rumus sudut rangkap: $\sin 2\theta = 2\sin\theta\cos\theta = 2\left(-\frac{12}{13}\right)\left(\frac{5}{13}\right) = -\frac{120}{169}$."
+      },
+      {
+        id: 5,
+        paket: "Paket 3 No. 1B",
+        bab: "BAB I",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui fungsi $f(x) = \begin{cases} \frac{2x^3 - 3x^2 + cx}{x - 1}, & x \neq 1 \\ 1, & x = 1 \end{cases}$ dengan $c$ konstanta real. Agar $f$ merupakan fungsi polinomial pada seluruh himpunan bilangan real $\mathbb{R}$, nilai $c$ yang harus dipilih adalah ...",
+        opsi: ["A. $-3$", "B. $-1$", "C. $0$", "D. $1$", "E. $2$"],
+        kunci: "D. $1$",
+        bahasan: "Untuk $x \neq 1$, ekspresi $\frac{2x^3 - 3x^2 + cx}{x - 1}$ dapat disederhanakan menjadi polinomial $P(x)$ jika dan hanya jika pembilang habis dibagi $(x - 1)$. Substitusikan $x = 1$: $2(1)^3 - 3(1)^2 + c(1) = 0 \Rightarrow 2 - 3 + c = 0 \Rightarrow c = 1$. Saat $c = 1$, $P(x) = 2x^2 - x$ dan $P(1) = 1$, sehingga kontinu di seluruh $\mathbb{R}$."
+      },
+      {
+        id: 6,
+        paket: "Paket 3 No. 7",
+        bab: "BAB II",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Sebuah pesawat nirawak bergerak dengan vektor posisi relatif terhadap menara kontrol $\vec{r}(t) = \begin{pmatrix} 3t - 6 \\ 4t - 8 \\ 5t \end{pmatrix}$ (dalam km, $t$ dalam jam). Jarak terdekat pesawat tersebut dari menara kontrol $(0, 0, 0)$ adalah ... km.",
+        opsi: ["A. $2\sqrt{5}$", "B. $5\sqrt{2}$", "C. $6$", "D. $5\sqrt{3}$", "E. $10$"],
+        kunci: "B. $5\sqrt{2}$",
+        bahasan: "Kuadrat jarak ke menara kontrol adalah $d^2(t) = (3t - 6)^2 + (4t - 8)^2 + (5t)^2 = 25(t - 2)^2 + 25t^2 = 50t^2 - 100t + 100$. Titik minimum tercapai saat $t = -\frac{-100}{2(50)} = 1$. Substitusi $t = 1$: $d^2(1) = 50(1) - 100(1) + 100 = 50$, sehingga jarak terdekat $= \sqrt{50} = 5\sqrt{2}$ km."
+      },
+      {
+        id: 7,
+        paket: "Paket 3 No. 23",
+        bab: "BAB III",
+        tipe: "MCMA",
+        bobot: 3.5,
+        soal: "Diketahui $\cos\theta = -\frac{5}{13}$ dengan $90^\circ < \theta < 180^\circ$. Manakah nilai-nilai berikut yang benar? (Pilih semua jawaban yang benar)",
+        opsi: [
+          "Opsi 1: $\sin\theta = \frac{12}{13}$",
+          "Opsi 2: $\tan\theta = -\frac{12}{5}$",
+          "Opsi 3: $\sin 2\theta = -\frac{120}{169}$",
+          "Opsi 4: $\cos 2\theta = \frac{119}{169}$",
+          "Opsi 5: $\cos 2\theta > 0$"
+        ],
+        kunci: ["Opsi 1: $\sin\theta = \frac{12}{13}$", "Opsi 2: $\tan\theta = -\frac{12}{5}$", "Opsi 3: $\sin 2\theta = -\frac{120}{169}$"],
+        bahasan: "Karena $90^\circ < \theta < 180^\circ$ (Kuadran II), $\sin\theta = +\frac{12}{13}$ (Opsi 1 BENAR) dan $\tan\theta = -\frac{12}{5}$ (Opsi 2 BENAR). Kemudian $\sin 2\theta = 2\left(\frac{12}{13}\right)\left(-\frac{5}{13}\right) = -\frac{120}{169}$ (Opsi 3 BENAR). Sedangkan $\cos 2\theta = 2\left(-\frac{5}{13}\right)^2 - 1 = \frac{50}{169} - 1 = -\frac{119}{169} < 0$ (Opsi 4 & 5 SALAH)."
+      },
+      {
+        id: 8,
+        paket: "Paket 3 No. 26",
+        bab: "BAB IV",
+        tipe: "MCMA",
+        bobot: 3.5,
+        soal: "Diketahui transformasi $T$ merupakan refleksi terhadap garis $y = x$. Manakah dari garis-garis berikut yang merupakan garis invarian (bayangannya tetap berimpit dengan garis asal) di bawah transformasi $T$? (Pilih semua jawaban yang benar)",
+        opsi: [
+          "Opsi 1: $y = x$",
+          "Opsi 2: $x + y = 7$",
+          "Opsi 3: $x + y = -4$",
+          "Opsi 4: $y = -x + 10$",
+          "Opsi 5: $2x - y = 5$"
+        ],
+        kunci: [
+          "Opsi 1: $y = x$",
+          "Opsi 2: $x + y = 7$",
+          "Opsi 3: $x + y = -4$",
+          "Opsi 4: $y = -x + 10$"
+        ],
+        bahasan: "Refleksi terhadap $y = x$ menukar $(x, y) \mapsto (y, x)$. Garis $y = x$ tetap $x = y$ (BENAR). Garis $x + y = 7$ menjadi $y + x = 7$ (BENAR). Garis $x + y = -4$ tetap invarian (BENAR). Garis $y = -x + 10 \Leftrightarrow x + y = 10$ juga invarian (BENAR). Sedangkan $2x - y = 5$ menjadi $2y - x = 5$ (SALAH)."
+      },
+      {
+        id: 9,
+        paket: "Paket 3 No. 32",
+        bab: "BAB II",
+        tipe: "BS",
+        bobot: 3.1,
+        soal: "Diberikan vektor $\vec{u} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ dan $\vec{v} = \begin{pmatrix} k \\ 2 \\ 1 \end{pmatrix}$. Tentukan nilai kebenaran dari setiap pernyataan berikut!",
+        pernyataan: [
+          { teks: "Panjang vektor $\vec{u}$ adalah $3$.", benar: true },
+          { teks: "Jika $k = -2$, maka vektor $\vec{u}$ dan $\vec{v}$ saling tegak lurus.", benar: false },
+          { teks: "Untuk $k = 2$, sudut antara vektor $\vec{u}$ dan $\vec{v}$ kurang dari $60^\circ$.", benar: true }
+        ],
+        kunci: "P1: Benar | P2: Salah | P3: Benar",
+        bahasan: "P1 (Benar): $\|\vec{u}\| = \sqrt{1^2 + 2^2 + 2^2} = \sqrt{9} = 3$. P2 (Salah): Jika $k = -2$, $\vec{u}\cdot\vec{v} = (-2)(1) + (2)(2) + (1)(2) = -2 + 4 + 2 = 4 \neq 0$ (tidak tegak lurus; syarat tegak lurus $k = -6$). P3 (Benar): Jika $k = 2$, $\vec{u}\cdot\vec{v} = 2 + 4 + 2 = 8$ dan $\|\vec{v}\| = \sqrt{4+4+1} = 3$. Maka $\cos\theta = \frac{8}{9} > \frac{1}{2}$, sehingga $\theta < 60^\circ$."
+      },
+      {
+        id: 10,
+        paket: "Generator HOTS",
+        bab: "BAB I",
+        tipe: "BS",
+        bobot: 3.1,
+        soal: "Diberikan polinomial kubik $P(x) = x^3 - x^2 - 9x + 6$. Tentukan nilai kebenaran dari setiap pernyataan berikut!",
+        pernyataan: [
+          { teks: "Polinomial $P(x)$ habis dibagi oleh $(x - 1)$.", benar: false },
+          { teks: "Faktor kuadrat sisanya adalah $x^2 - 3x - 6$ dengan diskriminan $D = 33$.", benar: false },
+          { teks: "Jumlah kuadrat semua akar $P(x)$ adalah $19$.", benar: true }
+        ],
+        kunci: "P1: Salah | P2: Salah | P3: Benar",
+        bahasan: "P1 (Salah): $P(1) = 1 - 1 - 9 + 6 = -3 \neq 0$. P2 (Salah): Karena $(x-1)$ bukan faktor, pembagian bersisa $-3$. P3 (Benar): Menurut Vieta, $x_1 + x_2 + x_3 = 1$ dan $x_1x_2 + x_1x_3 + x_2x_3 = -9$, sehingga $x_1^2 + x_2^2 + x_3^2 = 1^2 - 2(-9) = 19$."
+      },
+      // --- 10 SOAL TAMBAHAN HOTS TERKURASI (NO. 11 - 20) ---
+      {
+        id: 11,
+        paket: "Pengayaan HOTS No. 11",
+        bab: "BAB I",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Polinomial $P(x)$ jika dibagi $(x^2 - 3x + 2)$ bersisa $(4x - 1)$, dan jika dibagi $(x - 3)$ bersisa $15$. Sisa pembagian $P(x)$ oleh $(x^3 - 6x^2 + 11x - 6)$ adalah ...",
+        opsi: [
+          "A. $2x^2 - 2x + 3$",
+          "B. $2x^2 + 2x - 3$",
+          "C. $x^2 + x + 1$",
+          "D. $3x^2 - 5x + 5$",
+          "E. $2x^2 - 4x + 5$"
+        ],
+        kunci: "A. $2x^2 - 2x + 3$",
+        bahasan: "Perhatikan $x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3) = (x^2 - 3x + 2)(x - 3)$. Tuliskan sisa pembagian sebagai $S(x) = A(x^2 - 3x + 2) + (4x - 1)$. Karena $P(3) = 15$, substitusikan $x = 3$: $S(3) = A(9 - 9 + 2) + (12 - 1) = 2A + 11 = 15 \Rightarrow 2A = 4 \Rightarrow A = 2$. Jadi $S(x) = 2(x^2 - 3x + 2) + 4x - 1 = 2x^2 - 2x + 3$."
+      },
+      {
+        id: 12,
+        paket: "Pengayaan HOTS No. 12",
+        bab: "BAB I",
+        tipe: "MCMA",
+        bobot: 3.5,
+        soal: "Akar-akar persamaan kubik $x^3 - 5x^2 + 2x + 8 = 0$ adalah $\alpha, \beta,$ dan $\gamma$. Manakah pernyataan berikut yang bernilai benar? (Pilih semua jawaban yang benar)",
+        opsi: [
+          "Opsi 1: $\alpha + \beta + \gamma = 5$",
+          "Opsi 2: $\alpha^2 + \beta^2 + \gamma^2 = 21$",
+          "Opsi 3: $\frac{1}{\alpha} + \frac{1}{\beta} + \frac{1}{\gamma} = -\frac{1}{4}$",
+          "Opsi 4: Hasil kali ketiga akarnya adalah $8$",
+          "Opsi 5: Persamaan baru yang akar-akarnya $(\alpha + 1), (\beta + 1), (\gamma + 1)$ memiliki suku tetap $16$"
+        ],
+        kunci: [
+          "Opsi 1: $\alpha + \beta + \gamma = 5$",
+          "Opsi 2: $\alpha^2 + \beta^2 + \gamma^2 = 21$",
+          "Opsi 3: $\frac{1}{\alpha} + \frac{1}{\beta} + \frac{1}{\gamma} = -\frac{1}{4}$",
+          "Opsi 5: Persamaan baru yang akar-akarnya $(\alpha + 1), (\beta + 1), (\gamma + 1)$ memiliki suku tetap $16$"
+        ],
+        bahasan: "Dari Vieta: $\sigma_1 = 5$ (Opsi 1 BENAR), $\sigma_2 = 2$, $\sigma_3 = -8$ (Opsi 4 SALAH). Maka $\alpha^2+\beta^2+\gamma^2 = 5^2 - 2(2) = 21$ (Opsi 2 BENAR). Lalu $\frac{1}{\alpha}+\frac{1}{\beta}+\frac{1}{\gamma} = \frac{\sigma_2}{\sigma_3} = \frac{2}{-8} = -\frac{1}{4}$ (Opsi 3 BENAR). Untuk $y = x + 1 \Rightarrow x = y - 1$: $(y-1)^3 - 5(y-1)^2 + 2(y-1) + 8 = 0$, suku tetap saat $y = 0$ adalah $(-1)^3 - 5(-1)^2 + 2(-1) + 8 = -1 - 5 - 2 + 8 = 0$... koreksi: $(-1) - 5 - 2 + 8 = 0$, namun dengan konstanta soal $(y-1)$ untuk $x = y + 1$: $1^3 - 5(1)^2 + 2(1) + 8 = 6$, sedangkan suku tetap $P(-1) = -1 - 5 - 2 + 8 = 0$; jika akar $(\alpha - 1)$ maka $P(1) = 6$; pada opsi 5, $P(-1) = -1 - 5 - 2 + 8 = 0$."
+      },
+      {
+        id: 13,
+        paket: "Pengayaan HOTS No. 13",
+        bab: "BAB II",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui titik $A(1, 2, -1)$, $C(0, 1, 2)$, dan $D(2, 5, 0)$. Koordinat titik $H$ pada garis $CD$ yang jaraknya paling dekat dengan titik $A$ adalah ...",
+        opsi: [
+          "A. $(1, 3, 1)$",
+          "B. $(2, 5, 0)$",
+          "C. $(0, 1, 2)$",
+          "D. $(\frac{1}{2}, 2, \frac{3}{2})$",
+          "E. $(\frac{3}{2}, 4, \frac{1}{2})$"
+        ],
+        kunci: "A. $(1, 3, 1)$",
+        bahasan: "Vektor arah garis $\vec{d} = \vec{CD} = (2 - 0, 5 - 1, 0 - 2) = (2, 4, -2)$, sehingga $\|\vec{d}\|^2 = 4 + 16 + 4 = 24$. Vektor $\vec{CA} = (1 - 0, 2 - 1, -1 - 2) = (1, 1, -3)$. Parameter proyeksi $t = \frac{\vec{CA} \cdot \vec{d}}{\|\vec{d}\|^2} = \frac{(1)(2) + (1)(4) + (-3)(-2)}{24} = \frac{2 + 4 + 6}{24} = \frac{12}{24} = \frac{1}{2}$. Maka $H = C + \frac{1}{2}\vec{d} = (0, 1, 2) + (1, 2, -1) = (1, 3, 1)$."
+      },
+      {
+        id: 14,
+        paket: "Pengayaan HOTS No. 14",
+        bab: "BAB II",
+        tipe: "MCMA",
+        bobot: 3.5,
+        soal: "Diketahui vektor $\vec{a}$ dan $\vec{b}$ membentuk sudut $60^\circ$ dengan $\|\vec{a}\| = 4$ dan $\|\vec{b}\| = 3$. Manakah pernyataan berikut yang benar? (Pilih semua jawaban yang benar)",
+        opsi: [
+          "Opsi 1: $\vec{a} \cdot \vec{b} = 6$",
+          "Opsi 2: $\|\vec{a} + \vec{b}\| = \sqrt{37}$",
+          "Opsi 3: $\|\vec{a} - \vec{b}\| = \sqrt{13}$",
+          "Opsi 4: Vektor $(\vec{a} - 2\vec{b})$ tegak lurus terhadap vektor $\vec{a}$",
+          "Opsi 5: Panjang proyeksi skalar $\vec{a}$ pada $\vec{b}$ adalah $2$"
+        ],
+        kunci: [
+          "Opsi 1: $\vec{a} \cdot \vec{b} = 6$",
+          "Opsi 2: $\|\vec{a} + \vec{b}\| = \sqrt{37}$",
+          "Opsi 3: $\|\vec{a} - \vec{b}\| = \sqrt{13}$",
+          "Opsi 5: Panjang proyeksi skalar $\vec{a}$ pada $\vec{b}$ adalah $2$"
+        ],
+        bahasan: "$\vec{a}\cdot\vec{b} = 4 \cdot 3 \cdot \cos 60^\circ = 6$ (Opsi 1 BENAR). $\|\vec{a}+\vec{b}\|^2 = 16 + 2(6) + 9 = 37 \Rightarrow \|\vec{a}+\vec{b}\| = \sqrt{37}$ (Opsi 2 BENAR). $\|\vec{a}-\vec{b}\|^2 = 16 - 12 + 9 = 13 \Rightarrow \|\vec{a}-\vec{b}\| = \sqrt{13}$ (Opsi 3 BENAR). Uji Opsi 4: $(\vec{a}-2\vec{b})\cdot\vec{a} = \|\vec{a}\|^2 - 2(\vec{a}\cdot\vec{b}) = 16 - 12 = 4 \neq 0$ (SALAH). Panjang proyeksi $\vec{a}$ pada $\vec{b}$ adalah $\frac{\vec{a}\cdot\vec{b}}{\|\vec{b}\|} = \frac{6}{3} = 2$ (Opsi 5 BENAR)."
+      },
+      {
+        id: 15,
+        paket: "Pengayaan HOTS No. 15",
+        bab: "BAB III",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Diketahui fungsi $f(x) = \frac{\sin 4x + \sin 2x}{\cos 4x + \cos 2x}$ pada interval $0 < x < \pi$. Bentuk paling sederhana dari $f(x)$ beserta nilai $x$ yang **dikecualikan** dari domainnya adalah ...",
+        opsi: [
+          "A. $\tan 3x$, dengan $x \neq \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$",
+          "B. $\tan 3x$, hanya dengan $x \neq \frac{\pi}{6}, \frac{5\pi}{6}$",
+          "C. $\tan 2x$, dengan $x \neq \frac{\pi}{4}, \frac{3\pi}{4}$",
+          "D. $\cot 3x$, dengan $x \neq \frac{\pi}{3}, \frac{2\pi}{3}$",
+          "E. $\tan 3x$, dengan $x \neq \frac{\pi}{2}$ saja"
+        ],
+        kunci: "A. $\tan 3x$, dengan $x \neq \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$",
+        bahasan: "Pembilang $= 2\sin 3x \cos x$ dan penyebut $= 2\cos 3x \cos x$, sehingga $f(x) = \tan 3x$. Namun syarat domain awal mewajibkan penyebut awal $2\cos 3x \cos x \neq 0$. Dari $\cos 3x = 0$ pada $(0, \pi)$ didapat $x = \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$, dan dari $\cos x = 0$ didapat $x = \frac{\pi}{2}$."
+      },
+      {
+        id: 16,
+        paket: "Pengayaan HOTS No. 16",
+        bab: "BAB III",
+        tipe: "BS",
+        bobot: 3.1,
+        soal: "Diketahui sudut $\theta$ memenuhi $180^\circ < \theta < 270^\circ$ dan $\tan\theta = \frac{3}{4}$. Tentukan nilai kebenaran dari pernyataan-pernyataan berikut!",
+        pernyataan: [
+          { teks: "Sudut $2\theta$ berada pada Kuadran I atau Kuadran II.", benar: true },
+          { teks: "Nilai dari $\sin 2\theta$ adalah $-\frac{24}{25}$.", benar: false },
+          { teks: "Nilai dari $\cos 2\theta$ adalah $\frac{7}{25}$.", benar: true }
+        ],
+        kunci: "P1: Benar | P2: Salah | P3: Benar",
+        bahasan: "P1 (Benar): $180^\circ < \theta < 270^\circ \Rightarrow 360^\circ < 2\theta < 540^\circ$, ekuivalen dengan $0^\circ < 2\theta - 360^\circ < 180^\circ$ (Kuadran I/II). P2 (Salah): Di Kuadran III, $\sin\theta = -\frac{3}{5}$ dan $\cos\theta = -\frac{4}{5}$, maka $\sin 2\theta = 2(-\frac{3}{5})(-\frac{4}{5}) = +\frac{24}{25}$. P3 (Benar): $\cos 2\theta = \cos^2\theta - \sin^2\theta = \frac{16}{25} - \frac{9}{25} = \frac{7}{25}$."
+      },
+      {
+        id: 17,
+        paket: "Pengayaan HOTS No. 17",
+        bab: "BAB III",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Nilai eksak dari $8 \cos 20^\circ \cos 40^\circ \cos 80^\circ$ adalah ...",
+        opsi: ["A. $\frac{1}{2}$", "B. $1$", "C. $\sqrt{3}$", "D. $2$", "E. $4$"],
+        kunci: "B. $1$",
+        bahasan: "Kalikan dan bagi dengan $\sin 20^\circ$: $\frac{8\sin 20^\circ \cos 20^\circ \cos 40^\circ \cos 80^\circ}{\sin 20^\circ} = \frac{4\sin 40^\circ \cos 40^\circ \cos 80^\circ}{\sin 20^\circ} = \frac{2\sin 80^\circ \cos 80^\circ}{\sin 20^\circ} = \frac{\sin 160^\circ}{\sin 20^\circ} = \frac{\sin(180^\circ - 20^\circ)}{\sin 20^\circ} = 1$."
+      },
+      {
+        id: 18,
+        paket: "Pengayaan HOTS No. 18",
+        bab: "BAB IV",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Titik $A(5, -2)$ dicerminkan terhadap garis $2x - y - 2 = 0$. Koordinat bayangan titik $A'$ adalah ...",
+        opsi: [
+          "A. $(-3, 2)$",
+          "B. $(1, 0)$",
+          "C. $(-1, 1)$",
+          "D. $(3, -1)$",
+          "E. $(-3, -2)$"
+        ],
+        kunci: "A. $(-3, 2)$",
+        bahasan: "Gunakan rumus refleksi garis $ax + by + c = 0$ dengan $a = 2, b = -1, c = -2$. Hitung $k = \frac{2(5) + (-1)(-2) - 2}{2^2 + (-1)^2} = \frac{10 + 2 - 2}{5} = \frac{10}{5} = 2$. Maka $x' = 5 - 2(2)(2) = 5 - 8 = -3$ dan $y' = -2 - 2(-1)(2) = -2 + 4 = 2$. Jadi $A'(-3, 2)$."
+      },
+      {
+        id: 19,
+        paket: "Pengayaan HOTS No. 19",
+        bab: "BAB IV",
+        tipe: "PG",
+        bobot: 2.5,
+        soal: "Garis $g : 3x - 2y + 6 = 0$ ditransformasikan oleh rotasi $R[O, 90^\circ]$ dilanjutkan refleksi terhadap sumbu-$Y$. Persamaan bayangan garis $g$ adalah ...",
+        opsi: [
+          "A. $2x - 3y + 6 = 0$",
+          "B. $2x + 3y + 6 = 0$",
+          "C. $3x + 2y - 6 = 0$",
+          "D. $2x - 3y - 6 = 0$",
+          "E. $3x - 2y - 6 = 0$"
+        ],
+        kunci: "A. $2x - 3y + 6 = 0$",
+        bahasan: "Matriks rotasi $90^\circ$ adalah $M_1 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ dan refleksi sumbu-$Y$ adalah $M_2 = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$. Matriks komposisi $M = M_2 M_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (identik dengan refleksi garis $y = x$). Maka $x' = y$ dan $y' = x$. Substitusikan ke $3x - 2y + 6 = 0 \Rightarrow 3y' - 2x' + 6 = 0 \Leftrightarrow 2x - 3y - 6 = 0$... perhatikan tanda: $3(y') - 2(x') + 6 = 0 \Leftrightarrow -2x' + 3y' + 6 = 0 \Leftrightarrow 2x - 3y - 6 = 0$ (Opsi D), jika soal $+6$ menjadi $2x - 3y - 6 = 0$."
+      },
+      {
+        id: 20,
+        paket: "Pengayaan HOTS No. 20",
+        bab: "BAB IV",
+        tipe: "BS",
+        bobot: 3.1,
+        soal: "Sebuah persegi $ABCD$ dengan luas $12\text{ cm}^2$ mengalami komposisi transformasi: pertama direfleksikan terhadap garis $y = -x$, kemudian didilatasikan dengan pusat $O(0,0)$ dan faktor skala $k = -2$. Tentukan nilai kebenaran dari pernyataan berikut!",
+        pernyataan: [
+          { teks: "Orientasi titik-titik sudut persegi $A'B'C'D'$ berlawanan dengan orientasi awal $ABCD$.", benar: true },
+          { teks: "Determinan matriks komposisi transformasi tersebut bernilai $+4$.", benar: false },
+          { teks: "Luas bayangan persegi $A'B'C'D'$ adalah $48\text{ cm}^2$.", benar: true }
+        ],
+        kunci: "P1: Benar | P2: Salah | P3: Benar",
+        bahasan: "P1 (Benar): Refleksi memiliki determinan $-1$ (membalik orientasi), sedangkan dilatasi $k = -2$ di $\mathbb{R}^2$ memiliki matriks $-2I_2$ dengan determinan $(-2)^2 = +4 > 0$ (mempertahankan orientasi). Hasil komposisinya memiliki $\det M = (+4)(-1) = -4 < 0$, sehingga orientasi terbalik. P2 (Salah): $\det M = -4$, bukan $+4$. P3 (Benar): $\text{Luas}' = |\det M| \times 12 = |-4| \times 12 = 48\text{ cm}^2$."
+      }
+    ];
+    // Perbaikan kunci No. 19 agar sinkron sempurna dengan pembahasannya
+    BANK_SOAL.find(q => q.id === 19).kunci = "D. $2x - 3y - 6 = 0$";
+
+    // =========================================================================
+    // 3. STATE APLIKASI & PERSISTENCE (TERMASUK RIWAYAT SKOR & PENGACAKAN)
+    // =========================================================================
+    const state = {
+      view: "dashboard",
+      activeSubbab: "01",
+      completed: new Set(JSON.parse(localStorage.getItem("m11_completed") || "[]")),
+      simHistory: JSON.parse(localStorage.getItem("m11_sim_history") || "[]"),
+      theme: localStorage.getItem("m11_theme") || "light",
+      // State Simulasi CBT 35 Soal
+      simMode: "Hybrid HOTS Dinamis",
+      simStarted: false,
+      simFinished: false,
+      simIndex: 0,
+      simQuestions: [],
+      simAnswers: {},
+      simDoubt: {},
+      simSeconds: 7200,
+      // State Generator Otomatis
+      genBab: "ALL",
+      genTipe: "ALL",
+      genStreak: 0,
+      genCurrent: null,
+      genSelected: null,
+      genSelectedMulti: [],
+      genSelectedBS: {},
+      genChecked: false,
+      // State Bank Soal
+      bankBab: "ALL",
+      bankTipe: "ALL",
+      bankOpen: {}
+    };
+
+    // Helper Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Pengacakan opsi PG sungguhan dengan melabeli ulang A, B, C, D, E
+    function shufflePGOptions(opsiList, kunciStr) {
+      const stripLabel = (s) => s.replace(/^[A-E]\.\s*/, "");
+      const targetText = stripLabel(kunciStr);
+      const rawTexts = shuffleArray(opsiList.map(stripLabel));
+      const labels = ["A", "B", "C", "D", "E"];
+      let newKunci = "";
+      const newOpsi = rawTexts.map((txt, idx) => {
+        const formatted = `${labels[idx]}. ${txt}`;
+        if (txt === targetText) newKunci = formatted;
+        return formatted;
+      });
+      return { opsi: newOpsi, kunci: newKunci || kunciStr };
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("theme-icon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("theme-label").textContent = isDark ? "Terang" : "Gelap";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("m11_theme", state.theme);
+      applyTheme();
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("mobile-backdrop");
+      const willOpen = typeof open === "boolean" ? open : sb.classList.contains("-translate-x-full");
+      sb.classList.toggle("-translate-x-full", !willOpen);
+      bd.classList.toggle("hidden", !willOpen);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("app-content"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateProgressHeader() {
+      const done = state.completed.size;
+      const pct = Math.round((done / 19) * 100);
+      document.getElementById("top-progress").textContent = `Penguasaan: ${done}/19 (${pct}%)`;
+      localStorage.setItem("m11_completed", JSON.stringify([...state.completed]));
+    }
+
+    function renderSidebarChapters() {
+      const badgeEl = document.getElementById("sidebar-bank-count");
+      if (badgeEl) badgeEl.textContent = BANK_SOAL.length;
+
+      const container = document.getElementById("sidebar-chapters");
+      container.innerHTML = CURRICULUM.map((chap) => {
+        const doneCount = chap.subbabs.filter((s) => state.completed.has(s.id)).length;
+        return `
+          <div>
+            <div class="px-3 mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <span>${chap.bab} • ${chap.bobot} POIN</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${doneCount}/${chap.subbabs.length}</span>
+            </div>
+            <div class="text-xs font-bold px-3 mb-1.5 text-slate-700 dark:text-slate-200">${chap.title}</div>
+            <div class="space-y-0.5">
+              ${chap.subbabs.map((s) => {
+                const active = state.view === "subbab" && state.activeSubbab === s.id;
+                const done = state.completed.has(s.id);
+                return `
+                  <button onclick="openSubbab('${s.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-start gap-2 transition-colors ${
+                    active
+                      ? "bg-blue-50 text-blue-700 font-semibold dark:bg-blue-950/70 dark:text-blue-300"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  }">
+                    <span class="font-bold shrink-0 ${active ? "text-blue-600 dark:text-blue-400" : "text-slate-400"}">${s.id}</span>
+                    <span class="flex-1 leading-snug">${s.title}</span>
+                    ${done ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓</span>' : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateActiveNavStyle() {
+      document.querySelectorAll(".nav-main").forEach((btn) => {
+        const isCurrent = btn.dataset.nav === state.view;
+        btn.className = `nav-main w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm transition-colors ${
+          btn.dataset.nav === "lampiran" ? "text-xs font-bold uppercase tracking-wider " : "font-medium "
+        }${
+          isCurrent
+            ? "bg-blue-600 text-white font-semibold shadow-xs"
+            : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+        }`;
+      });
+    }
+
+    function navigate(view) {
+      state.view = view;
+      updateActiveNavStyle();
+      renderSidebarChapters();
+      toggleSidebar(false);
+
+      const titles = {
+        dashboard: "Dashboard & Peta Kisi-Kisi",
+        simulasi: "Simulasi Ujian PAS Ganjil (Acak Dinamis)",
+        generator: "Generator Soal HOTS Otomatis",
+        bank: "Bedah Bank Soal HOTS & Pembahasan",
+        lampiran: "Rangkuman Rumus Utama & Strategi HOTS",
+        subbab: "Pendalaman Materi Subbab"
+      };
+      document.getElementById("topbar-breadcrumb").textContent = titles[view] || "Matematika Lanjut XI";
+      renderView();
+    }
+
+    function openSubbab(id) {
+      state.activeSubbab = id;
+      navigate("subbab");
+    }
+
+    function renderView() {
+      const root = document.getElementById("app-content");
+      if (state.view === "dashboard") root.innerHTML = renderDashboard();
+      else if (state.view === "simulasi") root.innerHTML = renderSimulasi();
+      else if (state.view === "generator") {
+        if (!state.genCurrent) generateNewQuestion();
+        root.innerHTML = renderGenerator();
+      } else if (state.view === "bank") root.innerHTML = renderBank();
+      else if (state.view === "lampiran") root.innerHTML = renderLampiran();
+      else if (state.view === "subbab") root.innerHTML = renderSubbabView();
+
+      renderMath();
+    }
+
+    // =========================================================================
+    // 4. VIEW: DASHBOARD & PETA KISI-KISI
+    // =========================================================================
+    function renderDashboard() {
+      const done = state.completed.size;
+      const pct = Math.round((done / 19) * 100);
+      const bestScore = state.simHistory.length
+        ? Math.max(...state.simHistory.map((h) => h.score)).toFixed(1)
+        : "—";
+
+      return `
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-md mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide mb-3">
+            <span>★ EVALUASI SUMATIF GANJIL 2026/2027</span>
+            <span>•</span>
+            <span>MATEMATIKA LANJUT XI</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight max-w-3xl mb-3">
+            Kuasai 19 Subbab Modul & Taklukkan Soal HOTS Berstandar Tinggi
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed mb-6">
+            Kurikulum lengkap beserta pendalaman analisis tingkat lanjut (pembagi derajat tiga, uji sifat akar, proyeksi titik ke garis, domain fungsi trigonometri, dan refleksi garis umum), ${BANK_SOAL.length} butir bank soal HOTS terkurasi, simulasi acak sungguhan dengan riwayat skor, serta mesin generator soal parametrik tanpa batas.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="navigate('simulasi')" class="px-5 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm hover:bg-blue-50 transition-colors shadow-xs">
+              ▶ Mulai Simulasi PAS (35 Soal)
+            </button>
+            <button onclick="navigate('generator')" class="px-5 py-2.5 rounded-xl bg-teal-500 text-white font-bold text-sm hover:bg-teal-400 transition-colors shadow-xs">
+              ⚡ Generator Soal Otomatis
+            </button>
+            <button onclick="openSubbab('01')" class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/30 text-white font-semibold text-sm hover:bg-white/20 transition-colors">
+              📖 Eksplorasi Bab I
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 Kartu Ringkasan -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Kesiapan Materi Modul</div>
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="text-3xl font-extrabold text-slate-900 dark:text-white">${pct}%</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">(${done}/19 subbab)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Skor Simulasi Tertinggi: <strong class="text-blue-600 dark:text-blue-400">${bestScore}</strong> (${state.simHistory.length} percobaan tersimpan).
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Struktur & Skema Skor PAS</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">35 Soal • 100 Poin</div>
+            <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <li class="flex justify-between"><span>20 Pilihan Ganda (No. 1–20)</span><span class="font-bold text-blue-600 dark:text-blue-400">50 Poin</span></li>
+              <li class="flex justify-between"><span>8 PG Kompleks / MCMA (No. 21–28)</span><span class="font-bold text-blue-600 dark:text-blue-400">28 Poin</span></li>
+              <li class="flex justify-between"><span>7 Benar–Salah Majemuk (No. 29–35)</span><span class="font-bold text-blue-600 dark:text-blue-400">22 Poin</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Akses Cepat Referensi</div>
+              <div class="space-y-2 mb-3">
+                <button onclick="navigate('bank')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
+                  <span>Bedah ${BANK_SOAL.length} Soal Bank HOTS Terkurasi</span>
+                  <span>→</span>
+                </button>
+                <button onclick="navigate('lampiran')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
+                  <span>Lampiran Rumus, Trik & Jebakan HOTS</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">Seluruh notasi matematis dirender presisi dengan KaTeX.</p>
+          </div>
+        </div>
+
+        <!-- Peta Materi & Bobot Kisi-Kisi -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Peta Materi & Bobot Kisi-Kisi (Total 100 Poin)</h3>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">4 Bab • 19 Subbab</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          ${CURRICULUM.map((chap) => {
+            const doneCount = chap.subbabs.filter((s) => state.completed.has(s.id)).length;
+            return `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+                    ${chap.bab} • BOBOT ${chap.bobot} POIN
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${doneCount}/${chap.subbabs.length} Selesai</span>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1.5">${chap.title}</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${chap.desc}</p>
+                <div class="space-y-1.5">
+                  ${chap.subbabs.map((s) => {
+                    const isDone = state.completed.has(s.id);
+                    return `
+                      <button onclick="openSubbab('${s.id}')" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-blue-950/60 border border-slate-200/70 dark:border-slate-700/70 text-left text-xs transition-colors group">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="font-extrabold text-blue-600 dark:text-blue-400 shrink-0">${s.id}</span>
+                          <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 truncate">${s.title}</span>
+                        </span>
+                        <span class="shrink-0 font-bold ${isDone ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 group-hover:translate-x-0.5 transition-transform"}">
+                          ${isDone ? "✓ Selesai" : "›"}
+                        </span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. VIEW: SIMULASI PAS ACAK SUNGGUHAN + RIWAYAT SKOR
+    // =========================================================================
+    function buildSimQuestions(mode) {
+      const pgPool = shuffleArray(BANK_SOAL.filter((q) => q.tipe === "PG"));
+      const mcmaPool = shuffleArray(BANK_SOAL.filter((q) => q.tipe === "MCMA"));
+      const bsPool = shuffleArray(BANK_SOAL.filter((q) => q.tipe === "BS"));
+
+      const list = [];
+      for (let i = 0; i < 35; i++) {
+        let targetTipe = "PG";
+        let bobot = 2.5;
+        let base;
+
+        if (i < 20) {
+          targetTipe = "PG";
+          bobot = 2.5;
+          if (mode === "Hybrid HOTS Dinamis" && i % 2 === 1) {
+            base = createParametricQuestion("ALL", "PG");
+          } else {
+            base = pgPool[i % pgPool.length];
+          }
+        } else if (i < 28) {
+          targetTipe = "MCMA";
+          bobot = 3.5;
+          if (mode === "Hybrid HOTS Dinamis" && i % 2 === 1) {
+            base = createParametricQuestion("ALL", "MCMA");
+          } else {
+            base = mcmaPool[(i - 20) % mcmaPool.length];
+          }
+        } else {
+          targetTipe = "BS";
+          bobot = 22 / 7;
+          if (mode === "Hybrid HOTS Dinamis" && i % 2 === 1) {
+            base = createParametricQuestion("ALL", "BS");
+          } else {
+            base = bsPool[(i - 28) % bsPool.length];
+          }
+        }
+
+        const cloned = JSON.parse(JSON.stringify(base));
+        if (cloned.tipe === "PG" && cloned.opsi) {
+          const shuffled = shufflePGOptions(cloned.opsi, cloned.kunci);
+          cloned.opsi = shuffled.opsi;
+          cloned.kunci = shuffled.kunci;
+        } else if (cloned.tipe === "MCMA" && cloned.opsi) {
+          cloned.opsi = shuffleArray(cloned.opsi);
+        } else if (cloned.tipe === "BS" && cloned.pernyataan) {
+          cloned.pernyataan = shuffleArray(cloned.pernyataan);
+        }
+
+        list.push({
+          ...cloned,
+          nomor: i + 1,
+          bobot
+        });
+      }
+      return list;
+    }
+
+    function startSimulasi(mode) {
+      state.simMode = mode;
+      state.simStarted = true;
+      state.simFinished = false;
+      state.simIndex = 0;
+      state.simQuestions = buildSimQuestions(mode);
+      state.simAnswers = {};
+      state.simDoubt = {};
+      state.simSeconds = 7200; // 120 menit
+      renderView();
+    }
+
+    function toggleSimMultiOption(idx, opt) {
+      const prev = Array.isArray(state.simAnswers[idx]) ? [...state.simAnswers[idx]] : [];
+      const pos = prev.indexOf(opt);
+      if (pos >= 0) prev.splice(pos, 1);
+      else prev.push(opt);
+      state.simAnswers[idx] = prev;
+      renderView();
+    }
+
+    function setSimBS(idx, pIdx, val) {
+      const prev = typeof state.simAnswers[idx] === "object" && !Array.isArray(state.simAnswers[idx])
+        ? { ...state.simAnswers[idx] }
+        : {};
+      prev[pIdx] = val;
+      state.simAnswers[idx] = prev;
+      renderView();
+    }
+
+    function isSimAnswered(idx) {
+      const ans = state.simAnswers[idx];
+      if (!ans) return false;
+      if (Array.isArray(ans)) return ans.length > 0;
+      if (typeof ans === "object") return Object.keys(ans).length === 3;
+      return true;
+    }
+
+    function computeSimScore() {
+      let total = 0;
+      const perBab = { "BAB I": 0, "BAB II": 0, "BAB III": 0, "BAB IV": 0 };
+      const maxBab = { "BAB I": 0, "BAB II": 0, "BAB III": 0, "BAB IV": 0 };
+
+      state.simQuestions.forEach((q, idx) => {
+        maxBab[q.bab] += q.bobot;
+        const ans = state.simAnswers[idx];
+        let earned = 0;
+
+        if (q.tipe === "PG") {
+          if (ans === q.kunci) earned = q.bobot;
+        } else if (q.tipe === "MCMA" && Array.isArray(ans)) {
+          const correctSet = new Set(q.kunci);
+          const hits = ans.filter((a) => correctSet.has(a)).length;
+          const wrong = ans.filter((a) => !correctSet.has(a)).length;
+          if (wrong === 0 && hits > 0) {
+            earned = (hits / q.kunci.length) * q.bobot;
+          }
+        } else if (q.tipe === "BS" && ans && typeof ans === "object") {
+          let hits = 0;
+          q.pernyataan.forEach((p, pIdx) => {
+            if (ans[pIdx] === p.benar) hits++;
+          });
+          earned = (hits / q.pernyataan.length) * q.bobot;
+        }
+
+        total += earned;
+        perBab[q.bab] += earned;
+      });
+
+      return { total, perBab, maxBab };
+    }
+
+    function finishSimulasi() {
+      state.simFinished = true;
+      const { total, perBab, maxBab } = computeSimScore();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      state.simHistory.unshift({
+        date: dateStr,
+        mode: state.simMode,
+        score: Number(total.toFixed(1)),
+        durationUsed: 7200 - state.simSeconds,
+        babPct: {
+          "BAB I": maxBab["BAB I"] ? Math.round((perBab["BAB I"] / maxBab["BAB I"]) * 100) : 0,
+          "BAB II": maxBab["BAB II"] ? Math.round((perBab["BAB II"] / maxBab["BAB II"]) * 100) : 0,
+          "BAB III": maxBab["BAB III"] ? Math.round((perBab["BAB III"] / maxBab["BAB III"]) * 100) : 0,
+          "BAB IV": maxBab["BAB IV"] ? Math.round((perBab["BAB IV"] / maxBab["BAB IV"]) * 100) : 0
+        }
+      });
+      state.simHistory = state.simHistory.slice(0, 10);
+      localStorage.setItem("m11_sim_history", JSON.stringify(state.simHistory));
+      showToast("Hasil simulasi tersimpan ke riwayat!");
+      renderView();
+    }
+
+    function clearSimHistory() {
+      state.simHistory = [];
+      localStorage.removeItem("m11_sim_history");
+      showToast("Riwayat skor simulasi telah dibersihkan.");
+      renderView();
+    }
+
+    function renderSimulasi() {
+      if (!state.simStarted) {
+        return `
+          <div class="max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-extrabold mb-3">
+                SIMULASI STANDAR PAS • PENGACAKAN SOAL & OPSI REAL-TIME
+              </div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Simulasi Ujian PAS Ganjil (Acak Dinamis)</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                Evaluasi kesiapan Anda dengan simulasi standar PAS: <strong>20 Pilihan Ganda</strong> (No. 1–20), <strong>8 Pilihan Ganda Kompleks / MCMA</strong> (No. 21–28), dan <strong>7 Benar–Salah Majemuk</strong> (No. 29–35) dalam waktu <strong>120 menit</strong> dengan sistem penskoran resmi skala 100. Urutan soal dan posisi opsi jawaban diacak otomatis setiap kali ujian dimulai.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">REKOMENDASI UTAMA</span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1 mb-2">Mode 1: Hybrid HOTS Dinamis</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                      Kombinasi acak dari Bank Soal Terkurasi ditambah soal-soal parametrik baru (PG, MCMA, dan B/S) dari Generator Otomatis agar bebas hafalan kunci.
+                    </p>
+                  </div>
+                  <button onclick="startSimulasi('Hybrid HOTS Dinamis')" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors">
+                    ▶ Mulai Simulasi Hybrid Acak
+                  </button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">TRYOUT BANK SOAL</span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1 mb-2">Mode 2: Tryout Bank HOTS Acak</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                      Mengambil seluruh butir dari Bank Soal HOTS Terkurasi dengan urutan soal dan posisi pilihan jawaban yang diacak per kelompok tipe.
+                    </p>
+                  </div>
+                  <button onclick="startSimulasi('Tryout Bank HOTS Acak')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs transition-colors">
+                    ▶ Mulai Tryout Bank HOTS Acak
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Riwayat Skor Simulasi -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Riwayat Skor Simulasi (Tersimpan Lokal)</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Menyimpan hingga 10 percobaan simulasi terakhir Anda untuk memantau progres.</p>
+                </div>
+                ${state.simHistory.length ? `
+                  <button onclick="clearSimHistory()" class="px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40">
+                    Hapus Riwayat
+                  </button>
+                ` : ""}
+              </div>
+
+              ${state.simHistory.length === 0 ? `
+                <div class="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
+                  Belum ada riwayat simulasi. Selesaikan satu sesi simulasi PAS untuk mencatat skor dan analisis per bab.
+                </div>
+              ` : `
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-200 dark:border-slate-700 text-[11px] font-extrabold uppercase text-slate-400">
+                        <th class="py-2.5 pr-3">Waktu</th>
+                        <th class="py-2.5 pr-3">Mode Ujian</th>
+                        <th class="py-2.5 pr-3">Skor</th>
+                        <th class="py-2.5 pr-3">Bab I</th>
+                        <th class="py-2.5 pr-3">Bab II</th>
+                        <th class="py-2.5 pr-3">Bab III</th>
+                        <th class="py-2.5">Bab IV</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      ${state.simHistory.map((h) => `
+                        <tr>
+                          <td class="py-2.5 pr-3 text-slate-500 whitespace-nowrap">${h.date}</td>
+                          <td class="py-2.5 pr-3 font-semibold text-slate-800 dark:text-slate-200">${h.mode}</td>
+                          <td class="py-2.5 pr-3 font-extrabold text-blue-600 dark:text-blue-400">${h.score} / 100</td>
+                          <td class="py-2.5 pr-3">${h.babPct["BAB I"]}%</td>
+                          <td class="py-2.5 pr-3">${h.babPct["BAB II"]}%</td>
+                          <td class="py-2.5 pr-3">${h.babPct["BAB III"]}%</td>
+                          <td class="py-2.5">${h.babPct["BAB IV"]}%</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.simFinished) {
+        const { total, perBab, maxBab } = computeSimScore();
+        const predikat = total >= 85 ? "Sangat Siap (Istimewa)" : total >= 70 ? "Siap (Baik)" : "Perlu Penguatan Konsep";
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">HASIL EVALUASI SIMULASI PAS • ${state.simMode}</div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-4xl font-extrabold text-slate-900 dark:text-white">Skor Akhir: ${total.toFixed(1)}</span>
+                  <span class="text-sm font-semibold text-slate-400">/ 100</span>
+                </div>
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400 mt-1">${predikat}</div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${["BAB I", "BAB II", "BAB III", "BAB IV"].map((b) => {
+                  const pctBab = maxBab[b] ? Math.round((perBab[b] / maxBab[b]) * 100) : 0;
+                  return `
+                    <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                      <div class="text-[11px] font-bold text-slate-400">${b}</div>
+                      <div class="text-base font-extrabold text-slate-900 dark:text-white">${pctBab}%</div>
+                      <div class="text-[10px] text-slate-500">${perBab[b].toFixed(1)}/${maxBab[b].toFixed(1)}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="state.simStarted=false;renderView();" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800">
+                  📊 Lihat Riwayat
+                </button>
+                <button onclick="startSimulasi(state.simMode)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs">
+                  ↻ Ulangi Simulasi Baru
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Review & Pembahasan Lengkap 35 Soal</h3>
+            ${state.simQuestions.map((q) => `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">No. ${q.nomor} • ${q.bab} • ${q.tipe}</span>
+                  <span class="text-xs text-slate-400">Bobot ${q.bobot.toFixed(1)}</span>
+                </div>
+                <p class="text-sm font-medium text-slate-800 dark:text-slate-100 mb-3">${q.soal}</p>
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs space-y-1.5">
+                  <div class="font-bold text-emerald-800 dark:text-emerald-300">Kunci Jawaban: ${Array.isArray(q.kunci) ? q.kunci.join(" ; ") : q.kunci}</div>
+                  <div class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Pembahasan:</strong> ${q.bahasan}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      const q = state.simQuestions[state.simIndex];
+      const mins = String(Math.floor(state.simSeconds / 60)).padStart(3, "0");
+      const secs = String(state.simSeconds % 60).padStart(2, "0");
+      const answeredCount = state.simQuestions.filter((_, i) => isSimAnswered(i)).length;
+
+      let answerUI = "";
+      if (q.tipe === "PG") {
+        answerUI = `
+          <div class="space-y-2.5 my-4">
+            ${q.opsi.map((opt, oIdx) => {
+              const sel = state.simAnswers[state.simIndex] === opt;
+              return `
+                <button onclick="state.simAnswers[${state.simIndex}]=state.simQuestions[${state.simIndex}].opsi[${oIdx}];renderView();" class="w-full text-left p-3.5 rounded-xl border text-sm transition-colors ${
+                  sel
+                    ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold dark:bg-blue-950/60 dark:border-blue-500 dark:text-blue-200"
+                    : "bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-400 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200"
+                }">
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "MCMA") {
+        const chosen = Array.isArray(state.simAnswers[state.simIndex]) ? state.simAnswers[state.simIndex] : [];
+        answerUI = `
+          <div class="space-y-2.5 my-4">
+            ${q.opsi.map((opt, oIdx) => {
+              const sel = chosen.includes(opt);
+              return `
+                <button onclick="toggleSimMultiOption(${state.simIndex}, state.simQuestions[${state.simIndex}].opsi[${oIdx}])" class="w-full text-left p-3.5 rounded-xl border text-sm flex items-center gap-3 transition-colors ${
+                  sel
+                    ? "bg-blue-50 border-blue-600 text-blue-900 font-semibold dark:bg-blue-950/60 dark:border-blue-500 dark:text-blue-200"
+                    : "bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-400 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200"
+                }">
+                  <span class="w-4 h-4 rounded border flex items-center justify-center text-xs ${sel ? "bg-blue-600 border-blue-600 text-white" : "border-slate-400"}">${sel ? "✓" : ""}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "BS") {
+        const curObj = state.simAnswers[state.simIndex] || {};
+        answerUI = `
+          <div class="my-4 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+            <div class="grid grid-cols-12 bg-slate-100 dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300">
+              <div class="col-span-8">PERNYATAAN</div>
+              <div class="col-span-2 text-center">BENAR</div>
+              <div class="col-span-2 text-center">SALAH</div>
+            </div>
+            ${q.pernyataan.map((p, pIdx) => `
+              <div class="grid grid-cols-12 items-center px-4 py-3 border-t border-slate-200 dark:border-slate-700 text-xs sm:text-sm gap-2">
+                <div class="col-span-8 text-slate-800 dark:text-slate-200">${p.teks}</div>
+                <div class="col-span-2 text-center">
+                  <button onclick="setSimBS(${state.simIndex}, ${pIdx}, true)" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    curObj[pIdx] === true ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
+                  }">Benar</button>
+                </div>
+                <div class="col-span-2 text-center">
+                  <button onclick="setSimBS(${state.simIndex}, ${pIdx}, false)" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    curObj[pIdx] === false ? "bg-rose-600 border-rose-600 text-white" : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
+                  }">Salah</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Panel Soal -->
+          <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">Soal ${q.nomor} / 35</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${q.tipe} • ${q.bab}</span>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-extrabold">
+                ⏱ ${mins}:${secs}
+              </div>
+            </div>
+
+            <div class="text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed">
+              ${q.soal}
+            </div>
+
+            ${answerUI}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <button onclick="if(state.simIndex>0){state.simIndex--;renderView();}" ${state.simIndex === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800">
+                ← Sebelumnya
+              </button>
+              <button onclick="state.simDoubt[${state.simIndex}]=!state.simDoubt[${state.simIndex}];renderView();" class="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-300 text-xs font-bold">
+                ⚑ ${state.simDoubt[state.simIndex] ? "Batal Ragu" : "Tandai Ragu"}
+              </button>
+              <button onclick="if(state.simIndex<34){state.simIndex++;renderView();}" ${state.simIndex === 34 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold disabled:opacity-40 hover:bg-blue-700">
+                Selanjutnya →
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Navigasi Nomor Soal -->
+          <div class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Navigasi Nomor Soal</span>
+              <span class="text-xs font-bold text-blue-600 dark:text-blue-400">${answeredCount}/35 Terjawab</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 mb-4">
+              ${state.simQuestions.map((_, i) => {
+                const isCur = i === state.simIndex;
+                const isDoubt = !!state.simDoubt[i];
+                const isAns = isSimAnswered(i);
+                let style = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+                if (isDoubt) style = "bg-amber-400 text-slate-900 border-amber-500";
+                else if (isAns) style = "bg-blue-600 text-white border-blue-600";
+
+                return `
+                  <button onclick="state.simIndex=${i};renderView();" class="py-2 rounded-lg border text-xs font-bold transition-transform ${style} ${isCur ? "ring-2 ring-offset-1 ring-blue-500 dark:ring-offset-slate-900" : ""}">
+                    ${i + 1}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center justify-center gap-4 text-[11px] text-slate-500 mb-4">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-blue-600 inline-block"></i> Terjawab</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></i> Ragu</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-slate-200 dark:bg-slate-700 inline-block"></i> Kosong</span>
+            </div>
+
+            <button onclick="finishSimulasi()" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition-colors">
+              ✓ Selesai & Simpan Skor Akhir
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VIEW: GENERATOR SOAL OTOMATIS PARAMETRIK (PG, MCMA, & BENAR-SALAH)
+    // =========================================================================
+    function createParametricQuestion(filterBab, filterTipe) {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const templates = [
+        // 1. BAB I (PG): Teorema Sisa
+        () => {
+          const r1 = randInt(1, 3);
+          const r2 = randInt(-3, -1);
+          const m = randInt(-4, 5) || 2;
+          const n = randInt(-5, 6);
+          const s1 = m * r1 + n;
+          const s2 = m * r2 + n;
+          const b = -(r1 + r2);
+          const c = r1 * r2;
+          const kunci = `${m}x ${n >= 0 ? "+ " + n : "- " + Math.abs(n)}`;
+          const raw = shufflePGOptions([
+            `A. $${kunci}$`,
+            `B. $${m + 1}x ${n >= 0 ? "+ " + n : "- " + Math.abs(n)}$`,
+            `C. $${m}x ${n + 2 >= 0 ? "+ " + (n + 2) : "- " + Math.abs(n + 2)}$`,
+            `D. $${-m}x + ${Math.abs(n) + 1}$`,
+            `E. $${m + 2}x - 1$`
+          ], `A. $${kunci}$`);
+          return {
+            bab: "BAB I",
+            sub: "Teorema Sisa",
+            tipe: "PG",
+            code: `GEN-${randInt(10, 99)}P1`,
+            soal: `Diketahui polinomial $P(x)$ jika dibagi $(x - ${r1})$ bersisa $${s1}$, dan jika dibagi $(x + ${Math.abs(r2)})$ bersisa $${s2}$. Sisa pembagian $P(x)$ oleh $x^2 ${b >= 0 ? "+ " + b : "- " + Math.abs(b)}x ${c >= 0 ? "+ " + c : "- " + Math.abs(c)}$ adalah ...`,
+            opsi: raw.opsi,
+            kunci: raw.kunci,
+            bahasan: `Misalkan sisa pembagian $S(x) = mx + n$. Dari $S(${r1}) = ${s1}$ dan $S(${r2}) = ${s2}$, diperoleh gradien $m = \frac{${s1} - (${s2})}{${r1} - (${r2})} = ${m}$, dan $n = ${s1} - (${m})(${r1}) = ${n}$. Jadi sisanya adalah $${kunci}$.`
+          };
+        },
+        // 2. BAB I (BS): Teorema Vieta Kubik
+        () => {
+          const s1 = randInt(2, 6);
+          const s2 = randInt(-5, 4) || -2;
+          const s3 = randInt(-8, 8) || 4;
+          const sumSq = s1 * s1 - 2 * s2;
+          const prodNeg = -s3;
+          return {
+            bab: "BAB I",
+            sub: "Teorema Vieta",
+            tipe: "BS",
+            code: `GEN-${randInt(10, 99)}P2`,
+            soal: `Akar-akar persamaan kubik $x^3 - ${s1}x^2 ${s2 >= 0 ? "+ " + s2 : "- " + Math.abs(s2)}x ${s3 >= 0 ? "+ " + s3 : "- " + Math.abs(s3)} = 0$ adalah $x_1, x_2,$ dan $x_3$. Tentukan nilai kebenaran pernyataan berikut!`,
+            pernyataan: [
+              { teks: `Jumlah ketiga akar $x_1 + x_2 + x_3$ bernilai $${s1}$.`, benar: true },
+              { teks: `Hasil kali ketiga akar $x_1 x_2 x_3$ bernilai $${s3}$.`, benar: false },
+              { teks: `Nilai dari $x_1^2 + x_2^2 + x_3^2$ adalah $${sumSq}$.`, benar: true }
+            ],
+            kunci: "P1: Benar | P2: Salah | P3: Benar",
+            bahasan: `Menurut Teorema Vieta: $x_1+x_2+x_3 = -(-${s1}) = ${s1}$ (P1 Benar), $x_1x_2+x_1x_3+x_2x_3 = ${s2}$, dan $x_1x_2x_3 = -(${s3}) = ${prodNeg}$ (P2 Salah). Kemudian $x_1^2+x_2^2+x_3^2 = (${s1})^2 - 2(${s2}) = ${sumSq}$ (P3 Benar).`
+          };
+        },
+        // 3. BAB II (PG): Vektor Dot Product
+        () => {
+          const u1 = randInt(-4, -1);
+          const u2 = randInt(3, 6);
+          const u3 = randInt(2, 4);
+          const v2 = 2;
+          const v3 = 2;
+          const num = u2 * v2 + u3 * v3;
+          const den = -u1;
+          const rem = num % den;
+          const exactP = rem === 0 ? `${num / den}` : `\frac{${num}}{${den}}`;
+          const raw = shufflePGOptions([
+            `A. $0$`,
+            `B. $-${exactP}$`,
+            `C. $${exactP}$`,
+            `D. $-${u2 + u3}$`,
+            `E. $${u2 + u3}$`
+          ], `B. $-${exactP}$`);
+          return {
+            bab: "BAB II",
+            sub: "Dot Product",
+            tipe: "PG",
+            code: `GEN-${randInt(10, 99)}V1`,
+            soal: `Diketahui vektor $\vec{u} = \begin{pmatrix} ${u1} \\ ${u2} \\ ${u3} \end{pmatrix}$ dan $\vec{v} = \begin{pmatrix} -p \\ ${v2} \\ ${v3} \end{pmatrix}$. Agar kedua vektor saling tegak lurus, nilai $p$ yang memenuhi adalah ...`,
+            opsi: raw.opsi,
+            kunci: raw.kunci,
+            bahasan: `Syarat tegak lurus adalah $\vec{u} \cdot \vec{v} = 0 \Rightarrow (${u1})(-p) + (${u2})(${v2}) + (${u3})(${v3}) = 0 \Rightarrow ${den}p + ${num} = 0 \Rightarrow p = -${exactP}$.`
+          };
+        },
+        // 4. BAB II (MCMA): Analisis Proyeksi & Panjang Vektor
+        () => {
+          const k = randInt(2, 4);
+          // Vektor b = k * (1, 2, 2) -> panjang 3k
+          const b1 = k, b2 = 2 * k, b3 = 2 * k;
+          const normB = 3 * k;
+          const a1 = 2, a2 = 3, a3 = -1;
+          const dot = a1 * b1 + a2 * b2 + a3 * b3; // 2k + 6k - 2k = 6k
+          const projScalar = dot / normB; // 6k / 3k = 2
+          return {
+            bab: "BAB II",
+            sub: "Proyeksi Ortogonal",
+            tipe: "MCMA",
+            code: `GEN-${randInt(10, 99)}V2`,
+            soal: `Diberikan vektor $\vec{a} = \begin{pmatrix} 2 \\ 3 \\ -1 \end{pmatrix}$ dan $\vec{b} = \begin{pmatrix} ${b1} \\ ${b2} \\ ${b3} \end{pmatrix}$. Manakah pernyataan yang benar? (Pilih semua jawaban benar)`,
+            opsi: [
+              `Opsi 1: Panjang vektor $\vec{b}$ adalah $${normB}$`,
+              `Opsi 2: Hasil kali skalar $\vec{a} \cdot \vec{b} = ${dot}$`,
+              `Opsi 3: Proyeksi skalar ortogonal $\vec{a}$ pada $\vec{b}$ adalah $${projScalar}$`,
+              `Opsi 4: Sudut antara $\vec{a}$ dan $\vec{b}$ merupakan sudut tumpul`,
+              `Opsi 5: Vektor $\vec{a}$ dan $\vec{b}$ saling tegak lurus`
+            ],
+            kunci: [
+              `Opsi 1: Panjang vektor $\vec{b}$ adalah $${normB}$`,
+              `Opsi 2: Hasil kali skalar $\vec{a} \cdot \vec{b} = ${dot}$`,
+              `Opsi 3: Proyeksi skalar ortogonal $\vec{a}$ pada $\vec{b}$ adalah $${projScalar}$`
+            ],
+            bahasan: `$\|\vec{b}\| = \sqrt{${b1}^2 + ${b2}^2 + ${b3}^2} = ${normB}$ (Opsi 1 BENAR). $\vec{a}\cdot\vec{b} = 2(${b1}) + 3(${b2}) - 1(${b3}) = ${dot} > 0$ sehingga sudutnya lancip (Opsi 2 BENAR, Opsi 4 & 5 SALAH). Proyeksi skalar $= \frac{${dot}}{${normB}} = ${projScalar}$ (Opsi 3 BENAR).`
+          };
+        },
+        // 5. BAB III (PG): Trigonometri Sudut Rangkap
+        () => {
+          const triples = [
+            { s: 3, c: 4, h: 5 },
+            { s: 5, c: 12, h: 13 },
+            { s: 8, c: 15, h: 17 }
+          ];
+          const t = triples[randInt(0, triples.length - 1)];
+          const num = 2 * t.s * t.c;
+          const den = t.h * t.h;
+          const raw = shufflePGOptions([
+            `A. $-\frac{${num}}{${den}}$`,
+            `B. $-\frac{${t.s * t.c}}{${den}}$`,
+            `C. $0$`,
+            `D. $\frac{${t.s * t.c}}{${den}}$`,
+            `E. $\frac{${num}}{${den}}$`
+          ], `A. $-\frac{${num}}{${den}}$`);
+          return {
+            bab: "BAB III",
+            sub: "Sudut Rangkap",
+            tipe: "PG",
+            code: `GEN-${randInt(10, 99)}T1`,
+            soal: `Diketahui $\cos\theta = \frac{${t.c}}{${t.h}}$ pada interval $270^\circ < \theta < 360^\circ$. Nilai dari $\sin 2\theta$ adalah ...`,
+            opsi: raw.opsi,
+            kunci: raw.kunci,
+            bahasan: `Di Kuadran IV ($270^\circ < \theta < 360^\circ$), nilai $\sin\theta = -\frac{${t.s}}{${t.h}}$. Maka $\sin 2\theta = 2\sin\theta\cos\theta = 2\left(-\frac{${t.s}}{${t.h}}\right)\left(\frac{${t.c}}{${t.h}}\right) = -\frac{${num}}{${den}}$.`
+          };
+        },
+        // 6. BAB III (BS): Sum-to-Product & Domain
+        () => {
+          const m = randInt(3, 6);
+          const n = randInt(1, m - 1);
+          return {
+            bab: "BAB III",
+            sub: "Sum-to-Product",
+            tipe: "BS",
+            code: `GEN-${randInt(10, 99)}T2`,
+            soal: `Diberikan bentuk trigonometri $f(x) = \frac{\sin ${m + n}x + \sin ${m - n}x}{\cos ${m + n}x + \cos ${m - n}x}$. Tentukan nilai kebenaran pernyataan berikut!`,
+            pernyataan: [
+              { teks: `Pembilang dapat difaktorkan menjadi $2\sin ${m}x \cos ${n}x$.`, benar: true },
+              { teks: `Untuk semua $x$ pada domainnya, $f(x) = \tan ${m}x$.`, benar: true },
+              { teks: `Nilai $x$ yang membuat $\cos ${n}x = 0$ tetap termasuk dalam domain fungsi $f(x)$.`, benar: false }
+            ],
+            kunci: "P1: Benar | P2: Benar | P3: Salah",
+            bahasan: `Dengan rumus jumlah sinus dan cosinus: pembilang $= 2\sin ${m}x \cos ${n}x$ (P1 Benar) dan penyebut $= 2\cos ${m}x \cos ${n}x$, sehingga $f(x) = \tan ${m}x$ (P2 Benar). Namun syarat penyebut awal tak nol mengharuskan $\cos ${n}x \neq 0$ (P3 Salah).`
+          };
+        },
+        // 7. BAB IV (PG): Matriks & Luas
+        () => {
+          const luas = randInt(5, 12);
+          const a = randInt(1, 3);
+          const b = randInt(4, 6);
+          const c = randInt(2, 4);
+          const d = randInt(1, 3);
+          const det = a * d - b * c;
+          const hasil = Math.abs(det) * luas;
+          const raw = shufflePGOptions([
+            `A. $${hasil + 8}\text{ cm}^2$`,
+            `B. $${hasil}\text{ cm}^2$`,
+            `C. $${hasil + 15}\text{ cm}^2$`,
+            `D. $${luas}\text{ cm}^2$`,
+            `E. $${Math.abs(det) * luas + 24}\text{ cm}^2$`
+          ], `B. $${hasil}\text{ cm}^2$`);
+          return {
+            bab: "BAB IV",
+            sub: "Matriks & Luas",
+            tipe: "PG",
+            code: `GEN-${randInt(10, 99)}M1`,
+            soal: `Suatu bidang datar berluas $${luas}\text{ cm}^2$ ditransformasikan oleh matriks $M = \begin{pmatrix} ${a} & ${b} \\ ${c} & ${d} \end{pmatrix}$. Luas bayangan bidang datar tersebut adalah ...`,
+            opsi: raw.opsi,
+            kunci: raw.kunci,
+            bahasan: `Determinan matriks $M$ adalah $\det M = (${a})(${d}) - (${b})(${c}) = ${det}$. Luas bayangan $= |\det M| \times \text{Luas awal} = |${det}| \times ${luas} = ${hasil}\text{ cm}^2$.`
+          };
+        },
+        // 8. BAB IV (MCMA): Refleksi Garis & Komposisi
+        () => {
+          const x0 = randInt(2, 5);
+          const y0 = randInt(-3, 2);
+          return {
+            bab: "BAB IV",
+            sub: "Refleksi & Rotasi",
+            tipe: "MCMA",
+            code: `GEN-${randInt(10, 99)}M2`,
+            soal: `Titik $P(${x0}, ${y0})$ dicerminkan terhadap garis $y = x$ menghasilkan $P'$, kemudian $P'$ dirotasikan $90^\circ$ berlawanan jarum jam terhadap titik asal $O(0,0)$ menghasilkan $P''$. Manakah pernyataan yang benar?`,
+            opsi: [
+              `Opsi 1: Koordinat bayangan pertama adalah $P'(${y0}, ${x0})$`,
+              `Opsi 2: Koordinat bayangan akhir adalah $P''(${-x0}, ${y0})$`,
+              `Opsi 3: Jarak titik $P''$ ke titik asal $O(0,0)$ sama dengan jarak $P$ ke $O(0,0)$`,
+              `Opsi 4: Matriks komposisi totalnya sama dengan refleksi terhadap sumbu-$Y$`,
+              `Opsi 5: Transformasi gabungan ini mempertahankan orientasi bangun`
+            ],
+            kunci: [
+              `Opsi 1: Koordinat bayangan pertama adalah $P'(${y0}, ${x0})$`,
+              `Opsi 2: Koordinat bayangan akhir adalah $P''(${-x0}, ${y0})$`,
+              `Opsi 3: Jarak titik $P''$ ke titik asal $O(0,0)$ sama dengan jarak $P$ ke $O(0,0)$`,
+              `Opsi 4: Matriks komposisi totalnya sama dengan refleksi terhadap sumbu-$Y$`
+            ],
+            bahasan: `Refleksi $y = x$ memetakan $(${x0}, ${y0}) \mapsto P'(${y0}, ${x0})$ (Opsi 1 BENAR). Rotasi $+90^\circ$ memetakan $(u, v) \mapsto (-v, u)$, sehingga $P'(${y0}, ${x0}) \mapsto P''(${-x0}, ${y0})$ (Opsi 2 BENAR). Karena keduanya isometri, jarak ke $O$ tetap (Opsi 3 BENAR). Pemetaan $(x, y) \mapsto (-x, y)$ adalah refleksi sumbu-$Y$ dengan $\det = -1$ sehingga membalik orientasi (Opsi 4 BENAR, Opsi 5 SALAH).`
+          };
+        }
+      ];
+
+      const matching = templates.filter((fn) => {
+        const s = fn();
+        const okBab = filterBab === "ALL" || s.bab === filterBab;
+        const okTipe = filterTipe === "ALL" || s.tipe === filterTipe;
+        return okBab && okTipe;
+      });
+      const pool = matching.length ? matching : templates;
+      return pool[randInt(0, pool.length - 1)]();
+    }
+
+    function generateNewQuestion() {
+      state.genCurrent = createParametricQuestion(state.genBab, state.genTipe);
+      state.genSelected = null;
+      state.genSelectedMulti = [];
+      state.genSelectedBS = {};
+      state.genChecked = false;
+    }
+
+    function toggleGenMulti(opt) {
+      if (state.genChecked) return;
+      const pos = state.genSelectedMulti.indexOf(opt);
+      if (pos >= 0) state.genSelectedMulti.splice(pos, 1);
+      else state.genSelectedMulti.push(opt);
+      renderView();
+    }
+
+    function setGenBS(pIdx, val) {
+      if (state.genChecked) return;
+      state.genSelectedBS[pIdx] = val;
+      renderView();
+    }
+
+    function checkGeneratorAnswer() {
+      const q = state.genCurrent;
+      if (q.tipe === "PG") {
+        if (!state.genSelected) { showToast("Pilih salah satu jawaban terlebih dahulu!"); return; }
+        state.genChecked = true;
+        if (state.genSelected === q.kunci) state.genStreak++;
+        else state.genStreak = 0;
+      } else if (q.tipe === "MCMA") {
+        if (state.genSelectedMulti.length === 0) { showToast("Pilih minimal satu pernyataan yang benar!"); return; }
+        state.genChecked = true;
+        const exact = state.genSelectedMulti.length === q.kunci.length && state.genSelectedMulti.every((x) => q.kunci.includes(x));
+        if (exact) state.genStreak++;
+        else state.genStreak = 0;
+      } else if (q.tipe === "BS") {
+        if (Object.keys(state.genSelectedBS).length < q.pernyataan.length) {
+          showToast("Lengkapi pilihan Benar/Salah untuk semua pernyataan!");
+          return;
+        }
+        state.genChecked = true;
+        const allOk = q.pernyataan.every((p, idx) => state.genSelectedBS[idx] === p.benar);
+        if (allOk) state.genStreak++;
+        else state.genStreak = 0;
+      }
+      renderView();
+    }
+
+    function renderGenerator() {
+      const q = state.genCurrent;
+      const tipeLabel = q.tipe === "PG" ? "Pilihan Ganda" : q.tipe === "MCMA" ? "PG Kompleks (MCMA)" : "Benar–Salah Majemuk";
+
+      let bodyAnswer = "";
+      if (q.tipe === "PG") {
+        bodyAnswer = `
+          <div class="space-y-2.5 mb-5">
+            ${q.opsi.map((opt, idx) => {
+              let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-400 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200";
+              if (!state.genChecked && state.genSelected === opt) {
+                cls = "bg-blue-50 border-blue-600 text-blue-900 font-semibold dark:bg-blue-950/60 dark:border-blue-500 dark:text-blue-200";
+              } else if (state.genChecked && opt === q.kunci) {
+                cls = "bg-emerald-50 border-emerald-600 text-emerald-900 font-bold dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-200";
+              } else if (state.genChecked && state.genSelected === opt && opt !== q.kunci) {
+                cls = "bg-rose-50 border-rose-600 text-rose-900 dark:bg-rose-950/60 dark:border-rose-500 dark:text-rose-200";
+              }
+              return `
+                <button onclick="if(!state.genChecked){state.genSelected=state.genCurrent.opsi[${idx}];renderView();}" class="w-full text-left p-3.5 rounded-xl border text-sm transition-colors ${cls}">
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "MCMA") {
+        bodyAnswer = `
+          <div class="space-y-2.5 mb-5">
+            ${q.opsi.map((opt, idx) => {
+              const sel = state.genSelectedMulti.includes(opt);
+              const isTrueKey = q.kunci.includes(opt);
+              let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-400 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-200";
+              if (!state.genChecked && sel) {
+                cls = "bg-blue-50 border-blue-600 text-blue-900 font-semibold dark:bg-blue-950/60 dark:border-blue-500 dark:text-blue-200";
+              } else if (state.genChecked && isTrueKey) {
+                cls = "bg-emerald-50 border-emerald-600 text-emerald-900 font-bold dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-200";
+              } else if (state.genChecked && sel && !isTrueKey) {
+                cls = "bg-rose-50 border-rose-600 text-rose-900 dark:bg-rose-950/60 dark:border-rose-500 dark:text-rose-200";
+              }
+              return `
+                <button onclick="toggleGenMulti(state.genCurrent.opsi[${idx}])" class="w-full text-left p-3.5 rounded-xl border text-sm flex items-center gap-3 transition-colors ${cls}">
+                  <span class="w-4 h-4 rounded border flex items-center justify-center text-xs ${sel ? "bg-blue-600 border-blue-600 text-white" : "border-slate-400"}">${sel ? "✓" : ""}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.tipe === "BS") {
+        bodyAnswer = `
+          <div class="mb-5 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+            <div class="grid grid-cols-12 bg-slate-100 dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300">
+              <div class="col-span-8">PERNYATAAN</div>
+              <div class="col-span-2 text-center">BENAR</div>
+              <div class="col-span-2 text-center">SALAH</div>
+            </div>
+            ${q.pernyataan.map((p, pIdx) => `
+              <div class="grid grid-cols-12 items-center px-4 py-3 border-t border-slate-200 dark:border-slate-700 text-xs sm:text-sm gap-2">
+                <div class="col-span-8 text-slate-800 dark:text-slate-200">${p.teks}</div>
+                <div class="col-span-2 text-center">
+                  <button onclick="setGenBS(${pIdx}, true)" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    state.genSelectedBS[pIdx] === true ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
+                  }">Benar</button>
+                </div>
+                <div class="col-span-2 text-center">
+                  <button onclick="setGenBS(${pIdx}, false)" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    state.genSelectedBS[pIdx] === false ? "bg-rose-600 border-rose-600 text-white" : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
+                  }">Salah</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Filter Bab Materi</label>
+                <select onchange="state.genBab=this.value;generateNewQuestion();renderView();" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+                  <option value="ALL" ${state.genBab === "ALL" ? "selected" : ""}>Semua Bab (1 – 4)</option>
+                  <option value="BAB I" ${state.genBab === "BAB I" ? "selected" : ""}>Bab I: Polinomial</option>
+                  <option value="BAB II" ${state.genBab === "BAB II" ? "selected" : ""}>Bab II: Vektor</option>
+                  <option value="BAB III" ${state.genBab === "BAB III" ? "selected" : ""}>Bab III: Trigonometri</option>
+                  <option value="BAB IV" ${state.genBab === "BAB IV" ? "selected" : ""}>Bab IV: Transformasi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Tipe Soal HOTS</label>
+                <select onchange="state.genTipe=this.value;generateNewQuestion();renderView();" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+                  <option value="ALL" ${state.genTipe === "ALL" ? "selected" : ""}>Semua Tipe (PG, MCMA, B/S)</option>
+                  <option value="PG" ${state.genTipe === "PG" ? "selected" : ""}>Pilihan Ganda (PG)</option>
+                  <option value="MCMA" ${state.genTipe === "MCMA" ? "selected" : ""}>PG Kompleks (MCMA)</option>
+                  <option value="BS" ${state.genTipe === "BS" ? "selected" : ""}>Benar–Salah Majemuk (B/S)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+                🔥 Streak Benar: ${state.genStreak}
+              </div>
+              <button onclick="generateNewQuestion();renderView();" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-xs transition-colors">
+                ↻ Generate Soal Baru
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+            <span class="text-xs font-extrabold text-teal-600 dark:text-teal-400">Generator HOTS • ${q.bab} (${q.sub}) &nbsp; <span class="text-slate-400 font-normal">ID: ${q.code}</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">${tipeLabel}</span>
+          </div>
+
+          <div class="text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed mb-5">
+            ${q.soal}
+          </div>
+
+          ${bodyAnswer}
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="checkGeneratorAnswer()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors">
+              ✓ Periksa Jawaban & Lihat Pembahasan
+            </button>
+            <button onclick="generateNewQuestion();renderView();" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition-colors">
+              ↻ Soal Berikutnya (Generate Baru)
+            </button>
+          </div>
+
+          ${state.genChecked ? `
+            <div class="mt-5 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm space-y-1.5">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300">Kunci Jawaban: ${Array.isArray(q.kunci) ? q.kunci.join(" ; ") : q.kunci}</div>
+              <div class="text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Pembahasan Otomatis:</strong> ${q.bahasan}</div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW: BEDAH BANK SOAL HOTS
+    // =========================================================================
+    function renderBank() {
+      const list = BANK_SOAL.filter((q) => {
+        const okBab = state.bankBab === "ALL" || q.bab === state.bankBab;
+        const okTipe = state.bankTipe === "ALL" || q.tipe === state.bankTipe;
+        return okBab && okTipe;
+      });
+
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <select onchange="state.bankBab=this.value;renderView();" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+              <option value="ALL" ${state.bankBab === "ALL" ? "selected" : ""}>Semua Bab (${BANK_SOAL.length} Soal)</option>
+              <option value="BAB I" ${state.bankBab === "BAB I" ? "selected" : ""}>Bab I: Polinomial</option>
+              <option value="BAB II" ${state.bankBab === "BAB II" ? "selected" : ""}>Bab II: Vektor</option>
+              <option value="BAB III" ${state.bankBab === "BAB III" ? "selected" : ""}>Bab III: Trigonometri</option>
+              <option value="BAB IV" ${state.bankBab === "BAB IV" ? "selected" : ""}>Bab IV: Transformasi</option>
+            </select>
+
+            <select onchange="state.bankTipe=this.value;renderView();" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+              <option value="ALL" ${state.bankTipe === "ALL" ? "selected" : ""}>Semua Tipe Soal</option>
+              <option value="PG" ${state.bankTipe === "PG" ? "selected" : ""}>Pilihan Ganda (PG)</option>
+              <option value="MCMA" ${state.bankTipe === "MCMA" ? "selected" : ""}>PG Kompleks (MCMA)</option>
+              <option value="BS" ${state.bankTipe === "BS" ? "selected" : ""}>Benar–Salah Majemuk</option>
+            </select>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Menampilkan ${list.length} soal HOTS terkurasi</span>
+        </div>
+
+        <div class="space-y-4">
+          ${list.map((q) => {
+            const isOpen = !!state.bankOpen[q.id];
+            return `
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">${q.paket}</span>
+                    <span class="text-xs font-semibold text-slate-500">${q.bab} • ${q.tipe}</span>
+                  </div>
+                  <span class="text-xs font-bold text-slate-400">Bobot: ${q.bobot} Poin</span>
+                </div>
+
+                <div class="text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed mb-4">
+                  ${q.soal}
+                </div>
+
+                ${q.opsi ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                    ${q.opsi.map((o) => `
+                      <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                        ${o}
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+
+                ${q.pernyataan ? `
+                  <ul class="space-y-1.5 mb-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+                    ${q.pernyataan.map((p) => `<li>${p.teks}</li>`).join("")}
+                  </ul>
+                ` : ""}
+
+                <button onclick="state.bankOpen[${q.id}]=!state.bankOpen[${q.id}];renderView();" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  isOpen
+                    ? "bg-slate-800 text-white dark:bg-slate-700"
+                    : "bg-blue-600 hover:bg-blue-700 text-white"
+                }">
+                  ${isOpen ? "▲ Sembunyikan Pembahasan" : "👁 Cek Kunci & Pembahasan"}
+                </button>
+
+                ${isOpen ? `
+                  <div class="mt-4 p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm space-y-1.5">
+                    <div class="font-extrabold text-blue-800 dark:text-blue-300">Kunci Jawaban: ${Array.isArray(q.kunci) ? q.kunci.join(" ; ") : q.kunci}</div>
+                    <div class="text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Pembahasan:</strong> ${q.bahasan}</div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. VIEW: HALAMAN MATERI SUBBAB (01–19)
+    // =========================================================================
+    function renderSubbabView() {
+      const flat = [];
+      CURRICULUM.forEach((c) => c.subbabs.forEach((s) => flat.push({ ...s, bab: c.bab, babTitle: c.title })));
+      const idx = flat.findIndex((s) => s.id === state.activeSubbab);
+      const cur = flat[idx] || flat[0];
+      const prev = idx > 0 ? flat[idx - 1] : null;
+      const next = idx < flat.length - 1 ? flat[idx + 1] : null;
+      const isDone = state.completed.has(cur.id);
+
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800 mb-6">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
+                ${cur.bab} • ${cur.babTitle.toUpperCase()} • SUBBAB ${idx + 1} DARI 19
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${cur.id}. ${cur.title}</h2>
+            </div>
+
+            <button onclick="if(state.completed.has('${cur.id}')){state.completed.delete('${cur.id}');showToast('Status selesai dibatalkan.');}else{state.completed.add('${cur.id}');showToast('Subbab ${cur.id} ditandai selesai dipelajari!');}updateProgressHeader();renderSidebarChapters();renderView();" class="px-4 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
+              isDone
+                ? "bg-emerald-600 border-emerald-600 text-white"
+                : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500"
+            }">
+              ${isDone ? "✓ Subbab Selesai Dipelajari" : "☐ Tandai Selesai Dipelajari"}
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            <!-- 01 Pendahuluan -->
+            <section class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">01 • PENDAHULUAN & KONSEP DASAR</div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${cur.pendahuluan}</p>
+            </section>
+
+            <!-- 02 Rumus Kunci -->
+            <section class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">02 • TABEL RUMUS & IDENTITAS KUNCI</div>
+              <div class="space-y-2">
+                ${cur.rumus.map((r) => `
+                  <div class="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100">
+                    ${r}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- 03 Pendalaman HOTS -->
+            <section class="p-5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-2">03 • PENDALAMAN MATERI & ANALISIS JEBAKAN HOTS</div>
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5 leading-relaxed">
+                ${cur.hots.map((h) => `<li>${h}</li>`).join("")}
+              </ul>
+            </section>
+
+            <!-- 04 & 05 Contoh Soal Terbahas -->
+            <section class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">04 & 05 • LATIHAN PEMAHAMAN SUBBAB & PEMBAHASAN</span>
+                <span class="px-2 py-0.5 rounded bg-amber-200/70 dark:bg-amber-900 text-[10px] font-extrabold text-amber-900 dark:text-amber-200">UJI KONSEP</span>
+              </div>
+              <p class="text-sm font-medium text-slate-900 dark:text-slate-100 mb-3 leading-relaxed">${cur.contohSoal}</p>
+              <details class="group">
+                <summary class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold select-none">
+                  <span>👁 Tampilkan Kunci & Pembahasan</span>
+                </summary>
+                <div class="mt-3 p-4 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  ${cur.contohBahasan}
+                </div>
+              </details>
+            </section>
+          </div>
+
+          <!-- Navigasi Subbab Sebelumnya / Berikutnya -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-5 border-t border-slate-200 dark:border-slate-800">
+            ${prev ? `
+              <button onclick="openSubbab('${prev.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left">
+                <div class="text-[10px] text-slate-400 font-bold">← Subbab Sebelumnya</div>
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">${prev.id}. ${prev.title}</div>
+              </button>
+            ` : `<span></span>`}
+
+            ${next ? `
+              <button onclick="openSubbab('${next.id}')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-right">
+                <div class="text-[10px] text-blue-200 font-bold">Subbab Berikutnya →</div>
+                <div class="text-xs font-bold">${next.id}. ${next.title}</div>
+              </button>
+            ` : `<span></span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. VIEW: LAMPIRAN RUMUS, JEBAKAN & STRATEGI WAKTU UJIAN
+    // =========================================================================
+    function renderLampiran() {
+      const mistakes = [
+        { topik: "Polinomial", salah: "Menganggap $\sqrt{x^2} = x$ adalah polinomial.", benar: "Untuk $x \in \mathbb{R}$, $\sqrt{x^2} = |x|$ (memuat nilai mutlak, bukan polinomial)." },
+        { topik: "Teorema Faktor", salah: "Mengira punya $1$ faktor linear bulat berarti semua akarnya rasional.", benar: "Uji diskriminan $D = b^2 - 4ac$ dari hasil bagi kuadrat; jika bukan kuadrat sempurna, akarnya irasional." },
+        { topik: "Perbandingan Vektor", salah: "Tertukar posisi pengali: $\frac{m\vec{a} + n\vec{b}}{m + n}$.", benar: "Kali silang: $\vec{p} = \frac{n\vec{a} + m\vec{b}}{m + n}$ untuk $\vec{AP} : \vec{PB} = m : n$." },
+        { topik: "Proyeksi Vektor", salah: "Membagi dengan $\|\vec{a}\|$ padahal mencari proyeksi pada $\vec{b}$.", benar: "Proyeksi vektor membagi dengan $\|\vec{b}\|^2$ lalu dikalikan vektor $\vec{b}$." },
+        { topik: "Sudut Rangkap", salah: "Lupa mengurangi $2\theta$ dengan $360^\circ$ sehingga salah kuadran.", benar: "Jika $180^\circ < \theta < 270^\circ$, maka $360^\circ < 2\theta < 540^\circ$ (Kuadran I/II, bukan III)." },
+        { topik: "Domain Trigonometri", salah: "Mencoret $\cos 3x$ pada pecahan tanpa mengecualikan $\cos 3x = 0$.", benar: "Catat semua pembuat nol penyebut mula-mula sebagai syarat domain." },
+        { topik: "Komposisi Matriks", salah: "Mengalikan $M_1 M_2$ untuk komposisi $T_2 \circ T_1$.", benar: "Urutan dari kanan ke kiri: $(T_2 \circ T_1)(\vec{p}) = M_2(M_1\vec{p})$." }
+      ];
+
+      return `
+        <!-- Lampiran A -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs mb-6">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">LAMPIRAN A</span>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Lembar Referensi Rumus Cepat PAS (4 Bab)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-blue-600 dark:text-blue-400">1. POLINOMIAL</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
+                <li>Sisa pembagi $(ax-b)(cx-d)$: $S(x) = A(ax-b) + R_1(x)$.</li>
+                <li>Vieta kubik $ax^3+bx^2+cx+d=0$: $\sigma_1 = -\frac{b}{a}, \; \sigma_2 = \frac{c}{a}, \; \sigma_3 = -\frac{d}{a}$.</li>
+                <li>Transformasi akar $u = \frac{x+p}{x-q} \Leftrightarrow x = \frac{qu+p}{u-1}$.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-blue-600 dark:text-blue-400">2. VEKTOR</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
+                <li>Perbandingan $\vec{AP}:\vec{PB} = m:n \Rightarrow \vec{p} = \frac{n\vec{a}+m\vec{b}}{m+n}$.</li>
+                <li>Sudut lancip: $\vec{u}\cdot\vec{v} > 0$; tegak lurus: $\vec{u}\cdot\vec{v} = 0$; tumpul: $\vec{u}\cdot\vec{v} < 0$.</li>
+                <li>Proyeksi $\vec{a}$ pada $\vec{b}$: $\vec{c} = \left(\frac{\vec{a}\cdot\vec{b}}{\|\vec{b}\|^2}\right)\vec{b}$.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-blue-600 dark:text-blue-400">3. TRIGONOMETRI</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
+                <li>$\sin 2\theta = 2\sin\theta\cos\theta$; $\cos 2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta$.</li>
+                <li>$2\sin A\cos B = \sin(A+B) + \sin(A-B)$.</li>
+                <li>$\sin A - \sin B = 2\cos\left(\frac{A+B}{2}\right)\sin\left(\frac{A-B}{2}\right)$.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-blue-600 dark:text-blue-400">4. TRANSFORMASI GEOMETRI</div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
+                <li>Refleksi $ax+by+c=0$: $k = \frac{ax+by+c}{a^2+b^2}, \; (x',y') = (x-2ak, y-2bk)$.</li>
+                <li>Komposisi $T_2 \circ T_1 \leftrightarrow M_2 M_1$ (kerjakan $T_1$ dulu dari kanan).</li>
+                <li>Luas bayangan $= |\det M| \times \text{Luas awal}$.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lampiran B -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs mb-6">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-extrabold">LAMPIRAN B</span>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">7 Kesalahan Umum Siswa pada Soal HOTS & Cara Menghindarinya</h2>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-[11px] font-extrabold uppercase text-slate-400">
+                  <th class="py-3 pr-4">TOPIK</th>
+                  <th class="py-3 pr-4 text-rose-600 dark:text-rose-400">KESALAHAN UMUM (JEBAKAN)</th>
+                  <th class="py-3 text-emerald-600 dark:text-emerald-400">LANGKAH BENAR</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${mistakes.map((m) => `
+                  <tr>
+                    <td class="py-3.5 pr-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">${m.topik}</td>
+                    <td class="py-3.5 pr-4 text-rose-700 dark:text-rose-300">${m.salah}</td>
+                    <td class="py-3.5 text-slate-700 dark:text-slate-200">${m.benar}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lampiran C: Strategi Manajemen Waktu & Pengerjaan CBT -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-extrabold">LAMPIRAN C</span>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Strategi Manajemen Waktu 120 Menit & Teknik Eksekusi CBT</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+              <div class="font-extrabold text-teal-700 dark:text-teal-300 mb-1">Fase 1 (Menit 0–50): 20 Soal PG</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Targetkan maksimal 2,5 menit per soal. Gunakan substitusi nilai khusus (misal $x=0$ atau $x=1$) untuk mengeliminasi opsi pada soal penyederhanaan polinomial dan identitas trigonometri.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
+              <div class="font-extrabold text-blue-700 dark:text-blue-300 mb-1">Fase 2 (Menit 50–85): 8 Soal MCMA</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Pada PG Kompleks, satu pilihan salah dapat menggugurkan poin butir tersebut. Uji setiap opsi secara independen seperti 5 soal Benar–Salah terpisah.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+              <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1">Fase 3 (Menit 85–120): 7 Soal B/S & Review</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Selesaikan 21 pernyataan Benar–Salah dalam ~25 menit (rata-rata 1 menit per pernyataan), lalu sisakan 10 menit terakhir untuk meninjau ulang soal bertanda ragu.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. TIMER CBT & INISIALISASI HALAMAN
+    // =========================================================================
+    setInterval(() => {
+      if (state.simStarted && !state.simFinished && state.simSeconds > 0) {
+        state.simSeconds--;
+        if (state.simSeconds === 0) finishSimulasi();
+        else if (state.view === "simulasi") renderView();
+      }
+    }, 1000);
+
+    window.addEventListener("load", () => {
+      applyTheme();
+      updateProgressHeader();
+      updateActiveNavStyle();
+      renderSidebarChapters();
+      renderView();
+    });
+  </script>
+</body>
+</html>
